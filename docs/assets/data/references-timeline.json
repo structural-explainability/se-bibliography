@@ -1,0 +1,25 @@
+{
+  "provenance": {
+    "source": "references-sample.bib",
+    "sha256": "c77d67eee428791196f1a49348ecef259a395b49afc408a04523451bcbea7432",
+    "commit": null
+  },
+  "missing_year": 0,
+  "year": {
+    "2000": 1,
+    "2010": 1,
+    "2020": 1,
+    "2026": 1
+  },
+  "decade": {
+    "2000s": 1,
+    "2010s": 1,
+    "2020s": 2
+  },
+  "cumulative": {
+    "2000": 1,
+    "2010": 2,
+    "2020": 3,
+    "2026": 4
+  }
+}

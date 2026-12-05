@@ -1,0 +1,5 @@
+key,kind,title,year,authors,keywords,section,url,doi,annotation
+sample2000,article,Example Foundations,2000,"[""Smith, Alex""]","[""topic:abstraction"", ""topic:reasoning""]",Foundations,,,
+sample2010,article,Example Reasoning Methods,2010,"[""Smith, Alex"", ""Jones, Morgan""]","[""topic:reasoning"", ""topic:composition""]",Foundations,,,
+sample2020,article,Example Applications,2020,"[""Jones, Morgan"", ""Lee, Taylor""]","[""topic:composition"", ""topic:visualization""]",Applications,,,
+sample2026,article,Example Knowledge Exploration,2026,"[""Lee, Taylor""]","[""topic:visualization"", ""topic:reasoning""]",Applications,,,

@@ -1,0 +1,23 @@
+{
+  "provenance": {
+    "source": "references-sample.bib",
+    "sha256": "c77d67eee428791196f1a49348ecef259a395b49afc408a04523451bcbea7432",
+    "commit": null
+  },
+  "metrics": {
+    "records": 4,
+    "sections": 2,
+    "earliest_year": 2000,
+    "latest_year": 2026,
+    "year_span": 26,
+    "missing_year": 0,
+    "author_labels": 3,
+    "keyword_labels": 4,
+    "missing_authors": 0,
+    "missing_keywords": 0
+  },
+  "sections": {
+    "Foundations": 2,
+    "Applications": 2
+  }
+}

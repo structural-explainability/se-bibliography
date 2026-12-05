@@ -1,0 +1,67 @@
+# ============================================================
+# CITATION.cff (How to cite this project)
+# ============================================================
+# REQ: Professional open projects SHOULD include this file.
+# USAGE: See https://citation-file-format.github.io/ for details.
+# check with:
+# uvx cffconvert --validate
+
+cff-version: "1.2.0"
+message: "If you use this project, please cite it using the information in CITATION.cff."
+type: software
+
+title: "se-bibliography"
+version: "0.1.0"
+date-released: "2026-12-05"
+
+authors:
+  - family-names: Case
+    given-names: Denise M.
+    orcid: "https://orcid.org/0000-0001-6165-7389"
+    affiliation: "Northwest Missouri State University, USA"
+
+repository-code: "https://github.com/structural-explainability/se-bibliography"
+url: "https://github.com/structural-explainability/se-bibliography"
+license: MIT
+
+abstract: |
+  se-bibliography is an open-source Python command-line toolkit
+  for structural exploration, analysis and visualization of
+  scholarly bibliography collections.
+  It is designed to transform BibTeX corpora into descriptive
+  statistics, linked reference collections, publication timelines,
+  distribution charts, author and keyword analyses, relationship
+  networks and machine-readable datasets.
+  The toolkit separates bibliographic data acquisition,
+  normalization, analysis, rendering and publication to support
+  independently executable and composable capabilities.
+  It supports reproducible local analysis, automated documentation
+  generation, federated GitHub Actions workflows and integration
+  with established literature exploration and visualization tools.
+  The toolkit is domain-independent and intended to support
+  scholarly research, education, literature discovery and
+  Structural Explainability without modifying the source corpus.
+
+keywords:
+  - structural-explainability
+  - bibliography
+  - bibtex
+  - bibliometrics
+  - scholarly-knowledge
+  - knowledge-organization
+  - literature-exploration
+  - literature-discovery
+  - exploratory-data-analysis
+  - descriptive-statistics
+  - data-visualization
+  - network-analysis
+  - keyword-analysis
+  - co-authorship
+  - publication-timelines
+  - scholarly-provenance
+  - reproducibility
+  - automation
+  - python
+  - command-line-tool
+  - github-actions
+  - open-source

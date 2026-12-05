@@ -1,0 +1,63 @@
+"""Accessible linked tables and reference collections."""
+
+import hashlib
+from html import escape
+import re
+from urllib.parse import quote, urlsplit
+
+from se_bibliography.models import Record
+
+
+def md(text: str) -> str:
+    """Escape text for safe inclusion in Markdown."""
+    value = escape(" ".join(text.split()), quote=False)
+    return re.sub(r"([\\`*_\[\]|])", r"\\\1", value)
+
+
+def anchor(label: str) -> str:
+    """Generate a consistent anchor ID for a given label."""
+    return "section-" + hashlib.sha256(label.encode()).hexdigest()[:16]
+
+
+def reference(record: Record) -> str:
+    """Render a single bibliographic record as a Markdown reference."""
+    title = md(record.title or record.key)
+    url = record.url or (f"https://doi.org/{record.doi}" if record.doi else "")
+    if urlsplit(url).scheme.lower() in {"https", "http"} and urlsplit(url).netloc:
+        target = quote(url, safe=":/?#[]@!$&()*+,;=%")
+        title = f"[{title}](<{target}>)"
+    authors = md("; ".join(record.authors) or "Author not recorded")
+    year = str(record.year) if record.year is not None else "Year not recorded"
+    return f"- {authors} ({year}). {title}." + (
+        f" — {md(record.annotation)}" if record.annotation else ""
+    )
+
+
+def section_table(groups: dict[str, list[Record]]) -> str:
+    """Render a summary table of sections and their record counts as Markdown."""
+    rows = ["| Research area | Records |", "| --- | ---: |"]
+    rows.extend(f"| [{md(k)}](#{anchor(k)}) | {len(v)} |" for k, v in groups.items())
+    rows.append(f"| **Total records** | **{sum(map(len, groups.values()))}** |")
+    return "\n".join(rows)
+
+
+def section_references(groups: dict[str, list[Record]]) -> str:
+    """Render a collection of records grouped by section as Markdown references."""
+    parts = []
+    for name, records in groups.items():
+        parts.append(
+            f'<a id="{anchor(name)}"></a>\n\n## {md(name)}\n\n'
+            + "\n".join(reference(r) for r in records)
+        )
+    return "\n\n".join(parts)
+
+
+def count_table(counts: dict[str, int]) -> str:
+    """Render a count table as Markdown."""
+    return "\n".join(
+        [
+            "| Label | Records |",
+            "| --- | ---: |",
+            *(f"| {md(k)} | {v} |" for k, v in counts.items()),
+        ]
+    )

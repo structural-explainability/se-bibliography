@@ -1,0 +1,204 @@
+# Changelog
+
+<!-- markdownlint-disable MD024 -->
+
+All notable changes to this project will be documented in this file.
+
+The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/)**
+and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0.0.html)**.
+
+---
+
+## [Unreleased]
+
+---
+
+## [0.1.0] - 2026-12-05
+
+### Added
+
+- Initial open-source Python command-line toolkit for structural
+  exploration, analysis and visualization of scholarly bibliographies.
+- Structural Explainability repository declaration.
+- Citation metadata and MIT license.
+- BibTeX parsing, normalization and structural validation using Pybtex.
+- Automatic recognition of bibliography section headings and
+  explicit section keywords.
+- Bibliographic corpus summaries and descriptive statistics.
+- Linked reference collections and section overview tables.
+- Research area distributions with bar and pie charts.
+- Annual publication distributions and cumulative historical timelines.
+- Author and keyword frequency analyses.
+- Co-authorship and keyword co-occurrence networks.
+- VOSviewer-compatible network datasets for hosted visualization.
+- Static SVG charts for README files and documentation.
+- Interactive Plotly HTML visualizations using CDN-hosted JavaScript
+  to minimize generated file sizes.
+- Machine-readable CSV and JSON exports.
+- Source bibliography provenance in generated artifacts.
+- Independent analysis and generation commands:
+  `validate`, `summary`, `sections`, `timeline`, `authors`,
+  `keywords`, `networks`, `export`, and `build`.
+- Domain-independent analysis, rendering and export components.
+- Synthetic demonstration bibliography and generated analytical views.
+- Automated tests and Zensical documentation.
+- GitHub Actions release infrastructure with PyPI Trusted Publishing,
+  software bills of materials and distribution attestations.
+
+### Design
+
+- Source bibliographies remain unchanged.
+- Analysis, rendering and publication are independently maintained.
+- Generated artifacts support local use, GitHub Pages publication
+  and externally hosted visualization services.
+- Independent CLI commands support federated automation workflows.
+
+### Limitations
+
+- Bibliographic observations depend on the quality and coverage
+  of the supplied metadata.
+- Author labels do not establish unique author identities.
+- Keyword co-occurrence does not establish semantic equivalence.
+- Publication counts do not establish research quality or influence.
+- Interactive Plotly charts require access to the Plotly CDN.
+- Hosted VOSviewer exploration requires publicly accessible network data.
+
+### Planned Capabilities
+
+- Citation network analysis using documented citation relationships.
+- Additional literature exploration integrations.
+- Additional configurable analytical and visualization capabilities.
+
+---
+
+## Notes on Versioning and Releases
+
+- We use **SemVer**:
+  - **MAJOR** - breaking changes
+  - **MINOR** - backward-compatible
+  - **PATCH** - fixes, documentation, tooling
+- Versions are driven by git tags.
+- Push `vX.Y.Z` to start the release workflow.
+- Documentation deploys to GitHub Pages on pushes to `main`
+  and can also be deployed manually.
+- Each GitHub Release includes four attached assets:
+  - Python wheel (`.whl`)
+  - Source distribution (`.tar.gz`)
+  - SPDX SBOM (`sbom.spdx.json`)
+  - CycloneDX SBOM (`sbom.cdx.json`)
+- PyPI receives the wheel and source distribution through Trusted Publishing.
+  The publishing action generates and uploads a PEP 740 attestation for each
+  distribution file by default.
+
+## Release Procedure (Required)
+
+Follow these steps exactly when creating a new release.
+
+### Task 1. Update release metadata (manual edits)
+
+1. Update `CITATION.cff`: change `version` and `date-released`
+2. Update `CHANGELOG.md`: move from unreleased, add entry, update links
+3. Update `pyproject.toml`: update `[tool.hatch.version] fallback-version`
+
+### Task 2. Validate
+
+Recommended. Cleanup, update, validate,
+lint Markdown (requires additional tooling),
+update deps and check with zizmor.
+
+```shell
+uvx pup-clean@latest
+uvx pup-clean@latest --delete
+
+uv self update
+
+uvx cffconvert --validate
+npx markdownlint-cli2 --fix
+
+uvx gha-tools@latest autoupdate --pin=all --write .github/workflows
+uvx zizmor@latest .github/ --fix
+# 1 informational or suppressed are still okay
+```
+
+Required. First if using PowerShell, or individual commands.
+
+```pwsh
+./sit.ps1
+```
+
+Alternatively:
+
+```shell
+uv python install
+uv lock --upgrade
+uv sync
+uv audit
+
+# set up git hooks
+uvx prek install --force
+uvx prek update
+
+# run git hooks
+git add -A
+uvx prek run --all-files
+
+# repeat if changes were made
+git add -A
+uvx prek run --all-files
+
+# run common chores
+uv run ruff format .
+uv run ruff check . --fix
+uv run ty check
+uv run python -m pytest
+uv run python -m zensical build
+```
+
+Test generation.
+
+```shell
+uv run se-bibliography build --input examples/references-sample.bib --output-dir docs --public-base-url https://structural-explainability.github.io/se-bibliography/
+
+./sit.ps1
+npx markdownlint-cli2 --fix
+```
+
+Final prep.
+
+```shell
+uv run python -c "import shutil; from pathlib import Path; shutil.rmtree(Path('dist'), ignore_errors=True)"
+
+uv build
+uvx twine check dist/*
+```
+
+### Task 3. Commit, push, tag
+
+```shell
+git add -A
+git commit -m "Prepare X.Y.Z"
+git push -u origin main
+```
+
+Verify actions run on GitHub. After success:
+
+```shell
+git tag vX.Y.Z -m "X.Y.Z"
+git push origin vX.Y.Z
+```
+
+## Only As Needed (delete a tag)
+
+```shell
+git tag -d vX.Y.Z
+git push origin :refs/tags/vX.Y.Z
+```
+
+And delete the associated GitHub Release if available.
+
+## Links
+
+[Unreleased]: https://github.com/structural-explainability/se-bibliography/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/structural-explainability/se-bibliography/releases/tag/v0.1.0
+
+<!-- markdownlint-enable MD024 -->

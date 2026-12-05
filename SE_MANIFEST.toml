@@ -1,0 +1,75 @@
+# ============================================================
+# SE_MANIFEST.toml (Repository Declaration)
+# ============================================================
+
+schema = "se-manifest-schema"
+schema_version = "0.6.1"
+schema_url = "https://raw.githubusercontent.com/structural-explainability/se-manifest-schema/main/manifest-schema.toml"
+
+[meta]
+framework = "Structural Explainability"
+framework_url = "https://github.com/structural-explainability"
+purpose = "Declares this repository's role in the Structural Explainability ecosystem."
+
+[repository]
+organization = "structural-explainability"
+name = "se-bibliography"
+class = "tool"
+kind = "bibliography"
+status = "active"
+since = "2026"
+summary = "Reusable command-line toolkit for structural exploration, analysis, visualization and publication of scholarly bibliography collections."
+
+[layer]
+space = "tooling"
+role = "tooling"
+
+[depends]
+required = []
+optional = []
+
+[provides]
+artifacts = [
+    "README.md",
+    "pyproject.toml",
+    "src/se_bibliography/",
+    "docs/",
+]
+
+[scope]
+includes = [
+    "domain-independent bibliographic corpus analysis",
+    "BibTeX parsing, normalization and validation",
+    "bibliographic metadata and section extraction",
+    "descriptive statistics and corpus summaries",
+    "linked reference collections and analytical tables",
+    "historical and cumulative publication timelines",
+    "publication and research area distributions",
+    "author, keyword and co-occurrence analysis",
+    "co-authorship and bibliographic relationship networks",
+    "static and interactive data visualization",
+    "machine-readable analytical data exports",
+    "integration with established literature exploration tools",
+    "independently executable command-line capabilities",
+    "reproducible documentation and visualization generation",
+    "federated automation and publication workflows",
+]
+
+excludes = [
+    "ownership or editorial control of individual bibliography corpora",
+    "automatic modification of source bibliographies",
+    "authoritative classification of scholarly knowledge",
+    "independent verification of scholarly claims",
+    "evaluation of research quality from publication counts alone",
+    "inference of citation relationships without supporting evidence",
+    "inference of author identity from names alone",
+    "unattributed acquisition or redistribution of scholarly content",
+    "replacement of established visualization engines",
+]
+
+[citation]
+cff = "CITATION.cff"
+preferred = "CITATION.cff"
+
+[traceability]
+identifier_map = "none"

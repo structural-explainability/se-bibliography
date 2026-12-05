@@ -1,0 +1,39 @@
+{
+  "network": {
+    "items": [
+      {
+        "id": 1,
+        "label": "Jones, Morgan",
+        "weights": {
+          "Documents": 2
+        }
+      },
+      {
+        "id": 2,
+        "label": "Lee, Taylor",
+        "weights": {
+          "Documents": 2
+        }
+      },
+      {
+        "id": 3,
+        "label": "Smith, Alex",
+        "weights": {
+          "Documents": 2
+        }
+      }
+    ],
+    "links": [
+      {
+        "source_id": 1,
+        "target_id": 2,
+        "strength": 1
+      },
+      {
+        "source_id": 3,
+        "target_id": 1,
+        "strength": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "provenance": {
+    "source": "references-sample.bib",
+    "sha256": "c77d67eee428791196f1a49348ecef259a395b49afc408a04523451bcbea7432",
+    "commit": null
+  },
+  "records": [
+    {
+      "key": "sample2000",
+      "kind": "article",
+      "title": "Example Foundations",
+      "year": 2000,
+      "authors": [
+        "Smith, Alex"
+      ],
+      "keywords": [
+        "topic:abstraction",
+        "topic:reasoning"
+      ],
+      "section": "Foundations",
+      "url": "",
+      "doi": "",
+      "annotation": ""
+    },
+    {
+      "key": "sample2010",
+      "kind": "article",
+      "title": "Example Reasoning Methods",
+      "year": 2010,
+      "authors": [
+        "Smith, Alex",
+        "Jones, Morgan"
+      ],
+      "keywords": [
+        "topic:reasoning",
+        "topic:composition"
+      ],
+      "section": "Foundations",
+      "url": "",
+      "doi": "",
+      "annotation": ""
+    },
+    {
+      "key": "sample2020",
+      "kind": "article",
+      "title": "Example Applications",
+      "year": 2020,
+      "authors": [
+        "Jones, Morgan",
+        "Lee, Taylor"
+      ],
+      "keywords": [
+        "topic:composition",
+        "topic:visualization"
+      ],
+      "section": "Applications",
+      "url": "",
+      "doi": "",
+      "annotation": ""
+    },
+    {
+      "key": "sample2026",
+      "kind": "article",
+      "title": "Example Knowledge Exploration",
+      "year": 2026,
+      "authors": [
+        "Lee, Taylor"
+      ],
+      "keywords": [
+        "topic:visualization",
+        "topic:reasoning"
+      ],
+      "section": "Applications",
+      "url": "",
+      "doi": "",
+      "annotation": ""
+    }
+  ]
+}

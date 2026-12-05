@@ -1,0 +1,56 @@
+{
+  "network": {
+    "items": [
+      {
+        "id": 1,
+        "label": "topic:abstraction",
+        "weights": {
+          "Documents": 1
+        }
+      },
+      {
+        "id": 2,
+        "label": "topic:composition",
+        "weights": {
+          "Documents": 2
+        }
+      },
+      {
+        "id": 3,
+        "label": "topic:reasoning",
+        "weights": {
+          "Documents": 3
+        }
+      },
+      {
+        "id": 4,
+        "label": "topic:visualization",
+        "weights": {
+          "Documents": 2
+        }
+      }
+    ],
+    "links": [
+      {
+        "source_id": 1,
+        "target_id": 3,
+        "strength": 1
+      },
+      {
+        "source_id": 2,
+        "target_id": 4,
+        "strength": 1
+      },
+      {
+        "source_id": 3,
+        "target_id": 2,
+        "strength": 1
+      },
+      {
+        "source_id": 3,
+        "target_id": 4,
+        "strength": 1
+      }
+    ]
+  }
+}
