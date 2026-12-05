@@ -3,27 +3,55 @@
     "items": [
       {
         "id": 1,
-        "label": "topic:abstraction",
+        "label": "domain:applications",
         "weights": {
-          "Documents": 1
+          "Documents": 2
         }
       },
       {
         "id": 2,
-        "label": "topic:composition",
+        "label": "domain:foundations",
         "weights": {
           "Documents": 2
         }
       },
       {
         "id": 3,
+        "label": "method:analogy",
+        "weights": {
+          "Documents": 2
+        }
+      },
+      {
+        "id": 4,
+        "label": "method:deduction",
+        "weights": {
+          "Documents": 2
+        }
+      },
+      {
+        "id": 5,
+        "label": "topic:abstraction",
+        "weights": {
+          "Documents": 1
+        }
+      },
+      {
+        "id": 6,
+        "label": "topic:composition",
+        "weights": {
+          "Documents": 2
+        }
+      },
+      {
+        "id": 7,
         "label": "topic:reasoning",
         "weights": {
           "Documents": 3
         }
       },
       {
-        "id": 4,
+        "id": 8,
         "label": "topic:visualization",
         "weights": {
           "Documents": 2
@@ -33,6 +61,11 @@
     "links": [
       {
         "source_id": 1,
+        "target_id": 8,
+        "strength": 2
+      },
+      {
+        "source_id": 2,
         "target_id": 3,
         "strength": 1
       },
@@ -42,13 +75,93 @@
         "strength": 1
       },
       {
+        "source_id": 2,
+        "target_id": 5,
+        "strength": 1
+      },
+      {
+        "source_id": 2,
+        "target_id": 6,
+        "strength": 1
+      },
+      {
+        "source_id": 2,
+        "target_id": 7,
+        "strength": 2
+      },
+      {
         "source_id": 3,
-        "target_id": 2,
+        "target_id": 1,
         "strength": 1
       },
       {
         "source_id": 3,
-        "target_id": 4,
+        "target_id": 6,
+        "strength": 1
+      },
+      {
+        "source_id": 3,
+        "target_id": 8,
+        "strength": 1
+      },
+      {
+        "source_id": 4,
+        "target_id": 1,
+        "strength": 1
+      },
+      {
+        "source_id": 4,
+        "target_id": 5,
+        "strength": 1
+      },
+      {
+        "source_id": 4,
+        "target_id": 6,
+        "strength": 1
+      },
+      {
+        "source_id": 4,
+        "target_id": 7,
+        "strength": 1
+      },
+      {
+        "source_id": 4,
+        "target_id": 8,
+        "strength": 1
+      },
+      {
+        "source_id": 5,
+        "target_id": 7,
+        "strength": 1
+      },
+      {
+        "source_id": 6,
+        "target_id": 1,
+        "strength": 1
+      },
+      {
+        "source_id": 6,
+        "target_id": 8,
+        "strength": 1
+      },
+      {
+        "source_id": 7,
+        "target_id": 1,
+        "strength": 1
+      },
+      {
+        "source_id": 7,
+        "target_id": 3,
+        "strength": 2
+      },
+      {
+        "source_id": 7,
+        "target_id": 6,
+        "strength": 1
+      },
+      {
+        "source_id": 7,
+        "target_id": 8,
         "strength": 1
       }
     ]

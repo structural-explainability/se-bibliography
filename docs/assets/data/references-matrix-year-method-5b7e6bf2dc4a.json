@@ -1,0 +1,23 @@
+{
+  "provenance": {
+    "source": "references-sample.bib",
+    "sha256": "9ad22a694e3ac6bfbeac043b2470b50e91f318ad9629fafdd4ed710f2f20d5ed",
+    "commit": null
+  },
+  "row_dimension": "year",
+  "column_dimension": "prefix:method",
+  "counts": {
+    "2000": {
+      "method:deduction": 1
+    },
+    "2010": {
+      "method:analogy": 1
+    },
+    "2020": {
+      "method:deduction": 1
+    },
+    "2026": {
+      "method:analogy": 1
+    }
+  }
+}

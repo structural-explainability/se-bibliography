@@ -1,5 +1,9 @@
 label,count
 topic:reasoning,3
+domain:applications,2
+domain:foundations,2
+method:analogy,2
+method:deduction,2
 topic:composition,2
 topic:visualization,2
 topic:abstraction,1

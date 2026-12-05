@@ -17,5 +17,10 @@ def summarize(records: tuple[Record, ...]) -> dict[str, int | None]:
         "author_labels": len({a for r in records for a in r.authors}),
         "keyword_labels": len({k for r in records for k in r.keywords}),
         "missing_authors": sum(not r.authors for r in records),
+        "editor_labels": len({e for r in records for e in r.editors}),
+        "editor_only_records": sum(not r.authors and bool(r.editors) for r in records),
+        "missing_authors_and_editors": sum(
+            not r.authors and not r.editors for r in records
+        ),
         "missing_keywords": sum(not r.keywords for r in records),
     }

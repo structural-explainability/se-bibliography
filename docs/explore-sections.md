@@ -4,9 +4,25 @@
 
 ![Research area distribution](assets/images/references-sections-bar.svg)
 
-[Open interactive research area distribution](assets/html/references-sections-bar.html)
+<iframe
+  src="../assets/html/references-sections-bar.html"
+  title="Research area distribution"
+  height="450"
+  loading="lazy"
+  style="width: 100%; border: 0;"
+></iframe>
 
-[Open interactive research area proportions](assets/html/references-sections-pie.html)
+[Open interactive chart](assets/html/references-sections-bar.html)
+
+<iframe
+  src="../assets/html/references-sections-pie.html"
+  title="Research area proportions"
+  height="530"
+  loading="lazy"
+  style="width: 100%; border: 0;"
+></iframe>
+
+[Open interactive chart](assets/html/references-sections-pie.html)
 
 | Research area | Records |
 | --- | ---: |
@@ -31,4 +47,4 @@
 ---
 
 Source: `references-sample.bib`  
-SHA-256: `c77d67eee428791196f1a49348ecef259a395b49afc408a04523451bcbea7432`
+SHA-256: `9ad22a694e3ac6bfbeac043b2470b50e91f318ad9629fafdd4ed710f2f20d5ed`

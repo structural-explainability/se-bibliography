@@ -1,0 +1,8 @@
+row,column,records
+method:analogy,topic:composition,1
+method:analogy,topic:reasoning,2
+method:analogy,topic:visualization,1
+method:deduction,topic:abstraction,1
+method:deduction,topic:composition,1
+method:deduction,topic:reasoning,1
+method:deduction,topic:visualization,1

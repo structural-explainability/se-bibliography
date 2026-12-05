@@ -18,15 +18,16 @@ resource for research, education and discovery.
 The following views demonstrate the analytical capabilities
 of `se-bibliography` using a sample bibliography.
 
-| View                                               | Illuminates                                  |
-| -------------------------------------------------- | -------------------------------------------- |
-| [Overview](overview.md)                            | Corpus characteristics and linked references |
-| [Research Areas](explore-sections.md)              | Organization and distribution of knowledge   |
-| [Publication Timeline](explore-timeline-plotly.md) | Historical development                       |
-| [Authors](explore-authors.md)                      | Authorship patterns                          |
-| [Keywords](explore-keywords.md)                    | Recurring concepts and terminology           |
-| [Author Network](explore-authors-vosviewer.md)     | Scholarly collaboration                      |
-| [Keyword Network](explore-keywords-vosviewer.md)   | Conceptual relationships                     |
+| View                                                | Illuminates                                      |
+| --------------------------------------------------- | ------------------------------------------------ |
+| [Overview](overview.md)                             | Corpus characteristics and linked references     |
+| [Research Areas](explore-sections.md)               | Organization and distribution of knowledge       |
+| [Publication Timeline](explore-timeline-plotly.md)  | Historical development                           |
+| [Authors](explore-authors.md)                       | Authorship patterns                              |
+| [Keywords](explore-keywords.md)                     | Recurring concepts and terminology               |
+| [Author Network](explore-authors-vosviewer.md)      | Scholarly collaboration                          |
+| [Keyword Network](explore-keywords-vosviewer.md)    | Conceptual relationships                         |
+| [Keyword Dimensions](explore-keyword-dimensions.md) | Associations across supplied metadata dimensions |
 
 ![Bibliography overview](assets/images/references-summary-bar.svg)
 
@@ -53,23 +54,71 @@ The source bibliography remains unchanged.
 
 Each analytical capability can be executed independently.
 
-| Command    | Purpose                                        |
-| ---------- | ---------------------------------------------- |
-| `validate` | Check bibliography structure                   |
-| `summary`  | Generate corpus overview and linked references |
-| `sections` | Analyze research area distributions            |
-| `timeline` | Analyze historical publication patterns        |
-| `authors`  | Analyze authorship                             |
-| `keywords` | Analyze keywords                               |
-| `networks` | Generate relationship networks                 |
-| `export`   | Generate reusable datasets                     |
-| `build`    | Generate all analytical views                  |
+| Command      | Purpose                                              |
+| ------------ | ---------------------------------------------------- |
+| `validate`   | Check bibliography structure                         |
+| `summary`    | Generate corpus overview and linked references       |
+| `sections`   | Analyze research area distributions                  |
+| `timeline`   | Analyze historical publication patterns              |
+| `authors`    | Analyze authorship                                   |
+| `keywords`   | Analyze keywords                                     |
+| `networks`   | Generate relationship networks                       |
+| `export`     | Generate reusable datasets                           |
+| `build`      | Generate all analytical views                        |
+| `dimensions` | Explore keyword dimensions and relationship matrices |
 
 For available options:
 
 ```shell
 uvx se-bibliography --help
 ```
+
+## Explore Keyword Dimensions
+
+Keyword prefixes identify supplied dimensions of bibliographic metadata.
+
+For example, a bibliography may use `domain:`, `method:`,
+`topic:`, `tool:` and `type:`.
+
+The toolkit discovers these dimensions automatically.
+
+```shell
+uvx se-bibliography dimensions
+```
+
+The generated views include:
+
+- Keyword distributions within each dimension.
+- Cross-dimensional relationship heatmaps.
+- Associations between keywords, research areas and publication years.
+
+Each matrix cell counts records containing the corresponding
+labels.
+
+## Explore Relationship Networks
+
+Generate a network for one keyword dimension:
+
+```shell
+uvx se-bibliography networks --prefix topic
+```
+
+Generate relationships between two dimensions:
+
+```shell
+uvx se-bibliography networks --cross-prefix domain method
+```
+
+Require multiple supporting records:
+
+```shell
+uvx se-bibliography networks --min-occurrence 2 --min-cooccurrence 2
+```
+
+Filtered networks are generated independently of the complete
+network.
+
+The original bibliography and unfiltered network remain unchanged.
 
 ## Reuse the Data
 

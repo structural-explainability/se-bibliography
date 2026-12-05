@@ -40,3 +40,54 @@ def chart(
     fig.write_html(
         str(path), full_html=True, include_plotlyjs="cdn", config={"responsive": True}
     )
+
+
+def heatmap(
+    path: Path,
+    title: str,
+    rows: list[str],
+    columns: list[str],
+    values: list[list[int]],
+) -> int:
+    """Render an interactive association matrix and return its display height."""
+    height = max(420, len(rows) * 28 + 180)
+
+    fig = go.Figure(
+        go.Heatmap(
+            x=columns,
+            y=rows,
+            z=values,
+            zmin=0,
+            colorscale="Blues",
+            colorbar={"title": "Records"},
+            hovertemplate=("%{y}<br>%{x}<br>Records: %{z}<extra></extra>"),
+        )
+    )
+
+    fig.update_layout(
+        title=title,
+        template="plotly_white",
+        height=height,
+        margin={"l": 20, "r": 25, "t": 70, "b": 40},
+        xaxis={
+            "automargin": True,
+            "tickangle": -45,
+            "type": "category",
+        },
+        yaxis={
+            "automargin": True,
+            "autorange": "reversed",
+            "type": "category",
+        },
+    )
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    fig.write_html(
+        str(path),
+        full_html=True,
+        include_plotlyjs="cdn",
+        config={"responsive": True},
+    )
+
+    return height

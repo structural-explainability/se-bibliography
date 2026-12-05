@@ -73,6 +73,11 @@ def read_bibtex(path: Path, commit: str = "") -> Corpus:
                 url=fields.get("url", "").strip(),
                 doi=fields.get("doi", "").strip(),
                 annotation=plain(fields.get("annote", "")),
+                editors=tuple(
+                    dict.fromkeys(
+                        plain(str(person)) for person in entry.persons.get("editor", [])
+                    )
+                ),
             )
         )
     return Corpus(tuple(records), path.name, hashlib.sha256(raw).hexdigest(), commit)

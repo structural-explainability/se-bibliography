@@ -11,3 +11,15 @@ def write_counts(path: Path, counts: dict[str, int]) -> None:
         writer = csv.writer(stream)
         writer.writerow(["label", "count"])
         writer.writerows(counts.items())
+
+
+def write_matrix(path: Path, matrix: dict[str, dict[str, int]]) -> None:
+    """Export every nonzero pair count in a tidy, header-based table."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    with path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["row", "column", "records"])
+        writer.writerows(
+            (a, b, count) for a, counts in matrix.items() for b, count in counts.items()
+        )

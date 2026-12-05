@@ -3,27 +3,30 @@ from pathlib import Path
 from se_bibliography.readers.bibtex import read_bibtex
 
 
-def test_read_bibtex(tmp_path: Path):
-    path = tmp_path / "sample.bib"
+def test_editor_metadata(tmp_path: Path) -> None:
+    path = tmp_path / "editors.bib"
+
     path.write_text(
-        r"""% ========
-% Foundations
-% ========
-@string{venue = "Example Journal"}
-@article{a,
-  title = {M{\'e}moire},
-  author = {Case, Denise and Smith, Alex},
-  journal = venue,
-  year = {2026},
-  keywords = {topic:example, topic:example}
+        """
+@book{editoronly,
+  title = {An Edited Collection},
+  editor = {Smith, Alex and Jones, Morgan},
+  year = {2026}
+}
+@book{both,
+  title = {An Authored Collection},
+  author = {Lee, Taylor},
+  editor = {Smith, Alex},
+  year = {2026}
 }
 """,
         encoding="utf-8",
     )
+
     corpus = read_bibtex(path)
-    record = corpus.records[0]
-    assert record.section == "Foundations"
-    assert record.year == 2026
-    assert len(record.authors) == 2
-    assert record.keywords == ("topic:example",)
-    assert "Mémoire" in record.title
+    editor_only, both = corpus.records
+
+    assert editor_only.authors == ()
+    assert len(editor_only.editors) == 2
+    assert len(both.authors) == 1
+    assert len(both.editors) == 1

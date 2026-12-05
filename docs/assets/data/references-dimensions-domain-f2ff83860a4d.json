@@ -1,0 +1,11 @@
+{
+  "provenance": {
+    "source": "references-sample.bib",
+    "sha256": "9ad22a694e3ac6bfbeac043b2470b50e91f318ad9629fafdd4ed710f2f20d5ed",
+    "commit": null
+  },
+  "counts": {
+    "domain:applications": 2,
+    "domain:foundations": 2
+  }
+}

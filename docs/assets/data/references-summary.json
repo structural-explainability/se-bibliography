@@ -1,7 +1,7 @@
 {
   "provenance": {
     "source": "references-sample.bib",
-    "sha256": "c77d67eee428791196f1a49348ecef259a395b49afc408a04523451bcbea7432",
+    "sha256": "9ad22a694e3ac6bfbeac043b2470b50e91f318ad9629fafdd4ed710f2f20d5ed",
     "commit": null
   },
   "metrics": {
@@ -12,8 +12,11 @@
     "year_span": 26,
     "missing_year": 0,
     "author_labels": 3,
-    "keyword_labels": 4,
+    "keyword_labels": 8,
     "missing_authors": 0,
+    "editor_labels": 0,
+    "editor_only_records": 0,
+    "missing_authors_and_editors": 0,
     "missing_keywords": 0
   },
   "sections": {

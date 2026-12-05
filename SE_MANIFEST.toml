@@ -29,12 +29,7 @@ required = []
 optional = []
 
 [provides]
-artifacts = [
-    "README.md",
-    "pyproject.toml",
-    "src/se_bibliography/",
-    "docs/",
-]
+artifacts = ["README.md", "pyproject.toml", "src/se_bibliography/", "docs/"]
 
 [scope]
 includes = [
@@ -47,6 +42,10 @@ includes = [
     "publication and research area distributions",
     "author, keyword and co-occurrence analysis",
     "co-authorship and bibliographic relationship networks",
+    "automatic discovery of supplied keyword dimensions",
+    "cross-dimensional bibliographic association analysis",
+    "configurable evidence thresholds for relationship networks",
+    "role-aware author and editor metadata representation",
     "static and interactive data visualization",
     "machine-readable analytical data exports",
     "integration with established literature exploration tools",

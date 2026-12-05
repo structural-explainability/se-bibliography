@@ -5,15 +5,27 @@
 Counts are records containing each supplied label.
 Charts show up to 20 labels.
 The table contains all labels.
-Author labels do not establish personal identity.
+Keyword co-occurrence does not establish semantic equivalence.
 
 ![Keyword labels](assets/images/references-keywords-bar.svg)
 
-[Open interactive keyword labels](assets/html/references-keywords.html)
+<iframe
+  src="../assets/html/references-keywords.html"
+  title="Keyword labels"
+  height="450"
+  loading="lazy"
+  style="width: 100%; border: 0;"
+></iframe>
+
+[Open interactive chart](assets/html/references-keywords.html)
 
 | Label | Records |
 | --- | ---: |
 | topic:reasoning | 3 |
+| domain:applications | 2 |
+| domain:foundations | 2 |
+| method:analogy | 2 |
+| method:deduction | 2 |
 | topic:composition | 2 |
 | topic:visualization | 2 |
 | topic:abstraction | 1 |
@@ -21,4 +33,4 @@ Author labels do not establish personal identity.
 ---
 
 Source: `references-sample.bib`  
-SHA-256: `c77d67eee428791196f1a49348ecef259a395b49afc408a04523451bcbea7432`
+SHA-256: `9ad22a694e3ac6bfbeac043b2470b50e91f318ad9629fafdd4ed710f2f20d5ed`

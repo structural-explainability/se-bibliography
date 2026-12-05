@@ -1,0 +1,21 @@
+{
+  "provenance": {
+    "source": "references-sample.bib",
+    "sha256": "9ad22a694e3ac6bfbeac043b2470b50e91f318ad9629fafdd4ed710f2f20d5ed",
+    "commit": null
+  },
+  "row_dimension": "section",
+  "column_dimension": "prefix:topic",
+  "counts": {
+    "Applications": {
+      "topic:composition": 1,
+      "topic:reasoning": 1,
+      "topic:visualization": 2
+    },
+    "Foundations": {
+      "topic:abstraction": 1,
+      "topic:composition": 1,
+      "topic:reasoning": 2
+    }
+  }
+}

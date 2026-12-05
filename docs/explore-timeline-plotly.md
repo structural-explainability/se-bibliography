@@ -6,9 +6,25 @@ Records without a four-digit publication year: **0**.
 
 ![Publications by decade](assets/images/references-timeline-bar.svg)
 
-[Open interactive publications by year](assets/html/references-timeline-year.html)
+<iframe
+  src="../assets/html/references-timeline-year.html"
+  title="Publications by year"
+  height="530"
+  loading="lazy"
+  style="width: 100%; border: 0;"
+></iframe>
 
-[Open interactive cumulative publications](assets/html/references-timeline-cumulative.html)
+[Open interactive chart](assets/html/references-timeline-year.html)
+
+<iframe
+  src="../assets/html/references-timeline-cumulative.html"
+  title="Cumulative publications"
+  height="530"
+  loading="lazy"
+  style="width: 100%; border: 0;"
+></iframe>
+
+[Open interactive chart](assets/html/references-timeline-cumulative.html)
 
 | Label | Records |
 | --- | ---: |
@@ -20,4 +36,4 @@ Records without a four-digit publication year: **0**.
 ---
 
 Source: `references-sample.bib`  
-SHA-256: `c77d67eee428791196f1a49348ecef259a395b49afc408a04523451bcbea7432`
+SHA-256: `9ad22a694e3ac6bfbeac043b2470b50e91f318ad9629fafdd4ed710f2f20d5ed`

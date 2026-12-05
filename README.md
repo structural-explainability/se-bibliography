@@ -38,15 +38,16 @@ The source bibliography stays independent of analysis and visualization tools.
 
 ## Analytical Views
 
-| View       | Illuminates                                        |
-| ---------- | -------------------------------------------------- |
-| Summary    | Overall corpus characteristics and coverage        |
-| Sections   | Distribution across research areas                 |
-| Timeline   | Historical development and publication activity    |
-| Authors    | Authorship patterns and collaboration              |
-| Keywords   | Concepts, terminology and recurring topics         |
-| Networks   | Relationships supported by bibliographic evidence  |
-| References | Accessible, linked scholarly reference collections |
+| View       | Illuminates                                           |
+| ---------- | ----------------------------------------------------- |
+| Summary    | Overall corpus characteristics and coverage           |
+| Sections   | Distribution across research areas                    |
+| Timeline   | Historical development and publication activity       |
+| Authors    | Authorship patterns and collaboration                 |
+| Keywords   | Concepts, terminology and recurring topics            |
+| Networks   | Relationships supported by bibliographic evidence     |
+| References | Accessible, linked scholarly reference collections    |
+| Dimensions | Associations across bibliographic metadata dimensions |
 
 ## Output Formats
 
@@ -110,6 +111,7 @@ uvx se-bibliography sections
 uvx se-bibliography timeline
 uvx se-bibliography authors
 uvx se-bibliography keywords
+uvx se-bibliography dimensions
 uvx se-bibliography networks
 uvx se-bibliography export
 uvx se-bibliography build
@@ -118,6 +120,26 @@ uvx se-bibliography build
 Each command can be executed locally or through a GitHub Actions workflow.
 
 The `build` command generates configured analytical views.
+
+## Multidimensional Exploration
+
+Supplied keyword prefixes are discovered automatically.
+
+```shell
+uvx se-bibliography dimensions
+uvx se-bibliography keywords --prefix topic
+uvx se-bibliography networks --cross-prefix domain method
+uvx se-bibliography networks --min-cooccurrence 2
+```
+
+Keyword dimensions support frequency distributions,
+cross-dimensional heatmaps, and associations with
+bibliography sections and publication years.
+
+Filtered network outputs remain independent of the complete
+network.
+
+No predefined keyword taxonomy is required.
 
 ## Automation
 

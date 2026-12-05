@@ -11,8 +11,11 @@
 | Year span | 26 |
 | Missing year | 0 |
 | Author labels | 3 |
-| Keyword labels | 4 |
+| Keyword labels | 8 |
 | Missing authors | 0 |
+| Editor labels | 0 |
+| Editor only records | 0 |
+| Missing authors and editors | 0 |
 | Missing keywords | 0 |
 
 ![References by research area](assets/images/references-summary-bar.svg)
@@ -40,4 +43,4 @@
 ---
 
 Source: `references-sample.bib`  
-SHA-256: `c77d67eee428791196f1a49348ecef259a395b49afc408a04523451bcbea7432`
+SHA-256: `9ad22a694e3ac6bfbeac043b2470b50e91f318ad9629fafdd4ed710f2f20d5ed`

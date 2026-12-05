@@ -9,7 +9,15 @@ Author labels do not establish personal identity.
 
 ![Author labels](assets/images/references-authors-bar.svg)
 
-[Open interactive author labels](assets/html/references-authors.html)
+<iframe
+  src="../assets/html/references-authors.html"
+  title="Author labels"
+  height="450"
+  loading="lazy"
+  style="width: 100%; border: 0;"
+></iframe>
+
+[Open interactive chart](assets/html/references-authors.html)
 
 | Label | Records |
 | --- | ---: |
@@ -20,4 +28,4 @@ Author labels do not establish personal identity.
 ---
 
 Source: `references-sample.bib`  
-SHA-256: `c77d67eee428791196f1a49348ecef259a395b49afc408a04523451bcbea7432`
+SHA-256: `9ad22a694e3ac6bfbeac043b2470b50e91f318ad9629fafdd4ed710f2f20d5ed`

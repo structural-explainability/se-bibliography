@@ -26,7 +26,13 @@ def reference(record: Record) -> str:
     if urlsplit(url).scheme.lower() in {"https", "http"} and urlsplit(url).netloc:
         target = quote(url, safe=":/?#[]@!$&()*+,;=%")
         title = f"[{title}](<{target}>)"
-    authors = md("; ".join(record.authors) or "Author not recorded")
+    if record.authors:
+        authors = md("; ".join(record.authors))
+    elif record.editors:
+        role = "ed." if len(record.editors) == 1 else "eds."
+        authors = md(f"{'; '.join(record.editors)} ({role})")
+    else:
+        authors = "Author or editor not recorded"
     year = str(record.year) if record.year is not None else "Year not recorded"
     return f"- {authors} ({year}). {title}." + (
         f" — {md(record.annotation)}" if record.annotation else ""
@@ -59,5 +65,24 @@ def count_table(counts: dict[str, int]) -> str:
             "| Label | Records |",
             "| --- | ---: |",
             *(f"| {md(k)} | {v} |" for k, v in counts.items()),
+        ]
+    )
+
+
+def chart_embed(filename: str, title: str, height: int) -> str:
+    """Embed a chart on a root-level page using directory-style site URLs."""
+    src = f"../assets/html/{filename}"
+
+    return "\n".join(
+        [
+            "<iframe",
+            f'  src="{escape(src, quote=True)}"',
+            f'  title="{escape(title, quote=True)}"',
+            f'  height="{height + 30}"',
+            '  loading="lazy"',
+            '  style="width: 100%; border: 0;"',
+            "></iframe>",
+            "",
+            f"[Open interactive chart](assets/html/{filename})",
         ]
     )

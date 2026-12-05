@@ -1,7 +1,7 @@
 {
   "provenance": {
     "source": "references-sample.bib",
-    "sha256": "c77d67eee428791196f1a49348ecef259a395b49afc408a04523451bcbea7432",
+    "sha256": "9ad22a694e3ac6bfbeac043b2470b50e91f318ad9629fafdd4ed710f2f20d5ed",
     "commit": null
   },
   "records": [
@@ -15,12 +15,15 @@
       ],
       "keywords": [
         "topic:abstraction",
-        "topic:reasoning"
+        "topic:reasoning",
+        "domain:foundations",
+        "method:deduction"
       ],
       "section": "Foundations",
       "url": "",
       "doi": "",
-      "annotation": ""
+      "annotation": "",
+      "editors": []
     },
     {
       "key": "sample2010",
@@ -33,12 +36,15 @@
       ],
       "keywords": [
         "topic:reasoning",
-        "topic:composition"
+        "topic:composition",
+        "domain:foundations",
+        "method:analogy"
       ],
       "section": "Foundations",
       "url": "",
       "doi": "",
-      "annotation": ""
+      "annotation": "",
+      "editors": []
     },
     {
       "key": "sample2020",
@@ -51,12 +57,15 @@
       ],
       "keywords": [
         "topic:composition",
-        "topic:visualization"
+        "topic:visualization",
+        "domain:applications",
+        "method:deduction"
       ],
       "section": "Applications",
       "url": "",
       "doi": "",
-      "annotation": ""
+      "annotation": "",
+      "editors": []
     },
     {
       "key": "sample2026",
@@ -68,12 +77,15 @@
       ],
       "keywords": [
         "topic:visualization",
-        "topic:reasoning"
+        "topic:reasoning",
+        "domain:applications",
+        "method:analogy"
       ],
       "section": "Applications",
       "url": "",
       "doi": "",
-      "annotation": ""
+      "annotation": "",
+      "editors": []
     }
   ]
 }

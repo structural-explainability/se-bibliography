@@ -13,6 +13,62 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
+## [0.2.0] - 2026-12-05
+
+### Added
+
+- Automatic discovery of arbitrary supplied keyword prefixes.
+- Independent `dimensions` command for multidimensional exploration.
+- Keyword distributions grouped by supplied metadata dimension.
+- Interactive cross-prefix relationship heatmaps.
+- Section-by-keyword and publication-year-by-keyword heatmaps.
+- Complete JSON and tidy CSV relationship matrix exports.
+- Individual keyword prefix selection using `--prefix`.
+- Within-prefix and cross-prefix relationship networks.
+- Configurable minimum occurrence and co-occurrence thresholds.
+- Independent filenames and provenance for filtered network outputs.
+- Editorial metadata acquisition and role-aware reference rendering.
+- Editor-specific corpus summary measures.
+- Embedded interactive Plotly charts in generated documentation.
+- Regression tests for multidimensional analysis, editorial roles,
+  network filtering, independent outputs and CLI options.
+
+### Changed
+
+- Normalized record exports include editorial metadata.
+- Synthetic demonstration bibliography includes multiple keyword dimensions.
+- Network descriptions identify applied evidence thresholds.
+- Bibliography summary measures distinguish missing authors
+  from missing authors and editors.
+
+### Fixed
+
+- Corrected the author-specific caveat on generated keyword pages.
+- Corrected singular label wording in network descriptions.
+- Replaced placeholder documentation site metadata.
+- Improved direct presentation of interactive charts in documentation.
+
+### Compatibility
+
+- Existing CLI commands and default network outputs remain supported.
+- Normalized CSV and JSON records include a new `editors` field.
+- CSV consumers should read columns by header name.
+- Complete and filtered network artifacts remain independently identifiable.
+- Existing source bibliography files require no modification.
+
+### Limitations
+
+- Supplied keyword prefixes represent curator-provided metadata,
+  not an independently established taxonomy.
+- Relationship matrices count records containing both labels.
+- Multiple labels within a record may contribute to multiple matrix cells.
+- Displayed heatmaps may limit axis labels for readability.
+  Complete observed relationships remain available in CSV and JSON.
+- Association counts do not establish semantic equivalence,
+  causal relationships or intellectual influence.
+
+---
+
 ## [0.1.0] - 2026-12-05
 
 ### Added
@@ -113,7 +169,6 @@ uvx pup-clean@latest --delete
 uv self update
 
 uvx cffconvert --validate
-npx markdownlint-cli2 --fix
 
 uvx gha-tools@latest autoupdate --pin=all --write .github/workflows
 uvx zizmor@latest .github/ --fix
@@ -157,9 +212,11 @@ uv run python -m zensical build
 Test generation.
 
 ```shell
+# generate example page for docs/
 uv run se-bibliography build --input examples/references-sample.bib --output-dir docs --public-base-url https://structural-explainability.github.io/se-bibliography/
 
 ./sit.ps1
+
 npx markdownlint-cli2 --fix
 ```
 
@@ -198,7 +255,8 @@ And delete the associated GitHub Release if available.
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/se-bibliography/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/structural-explainability/se-bibliography/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/structural-explainability/se-bibliography/releases/tag/v0.2.0
 [0.1.0]: https://github.com/structural-explainability/se-bibliography/releases/tag/v0.1.0
 
 <!-- markdownlint-enable MD024 -->

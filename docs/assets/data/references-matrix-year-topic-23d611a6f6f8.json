@@ -1,0 +1,27 @@
+{
+  "provenance": {
+    "source": "references-sample.bib",
+    "sha256": "9ad22a694e3ac6bfbeac043b2470b50e91f318ad9629fafdd4ed710f2f20d5ed",
+    "commit": null
+  },
+  "row_dimension": "year",
+  "column_dimension": "prefix:topic",
+  "counts": {
+    "2000": {
+      "topic:abstraction": 1,
+      "topic:reasoning": 1
+    },
+    "2010": {
+      "topic:composition": 1,
+      "topic:reasoning": 1
+    },
+    "2020": {
+      "topic:composition": 1,
+      "topic:visualization": 1
+    },
+    "2026": {
+      "topic:reasoning": 1,
+      "topic:visualization": 1
+    }
+  }
+}

@@ -1,11 +1,15 @@
 {
   "provenance": {
     "source": "references-sample.bib",
-    "sha256": "c77d67eee428791196f1a49348ecef259a395b49afc408a04523451bcbea7432",
+    "sha256": "9ad22a694e3ac6bfbeac043b2470b50e91f318ad9629fafdd4ed710f2f20d5ed",
     "commit": null
   },
   "counts": {
     "topic:reasoning": 3,
+    "domain:applications": 2,
+    "domain:foundations": 2,
+    "method:analogy": 2,
+    "method:deduction": 2,
     "topic:composition": 2,
     "topic:visualization": 2,
     "topic:abstraction": 1

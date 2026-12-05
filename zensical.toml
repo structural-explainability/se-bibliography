@@ -52,11 +52,11 @@
 # ============================================================
 
 [project]
-site_name = "Docs" # CUSTOM: Set the name that appears in the browser tab.
+site_name = "SE Bibliography" # CUSTOM: Set the name that appears in the browser tab.
 site_url = "https://structural-explainability.github.io/se-bibliography/"
 repo_url = "https://github.com/structural-explainability/se-bibliography"
 repo_name = "se-bibliography"
-site_description = "Project Documentation" # CUSTOM: Set the description.
+site_description = "Structural exploration and visualization of scholarly bibliographies." # CUSTOM: Set the description"
 docs_dir = "docs" # Source directory for documentation Markdown files.
 site_dir = "site" # Output directory for generated site (ignored by Git).
 edit_uri = "edit/main/docs/" # "Edit this page" links (GitHub).

@@ -29,12 +29,70 @@ def main(argv: list[str] | None = None) -> int:
         "--top",
         type=int,
         default=20,
-        help="Maximum labels in author and keyword charts.",
+        help="Maximum labels in frequency charts and per matrix axis.",
     )
+    selection = parser.add_mutually_exclusive_group()
+
+    selection.add_argument(
+        "--prefix",
+        help="Select one supplied keyword prefix.",
+    )
+
+    selection.add_argument(
+        "--cross-prefix",
+        nargs=2,
+        metavar=("LEFT", "RIGHT"),
+        help="Select cross-prefix keyword links.",
+    )
+
+    selection.add_argument(
+        "--by-prefix",
+        action="store_true",
+        help="Alias for dimensions when used with keywords.",
+    )
+
+    parser.add_argument(
+        "--min-occurrence",
+        type=int,
+        default=1,
+        help="Minimum records per network node.",
+    )
+
+    parser.add_argument(
+        "--min-cooccurrence",
+        type=int,
+        default=1,
+        help="Minimum records per network edge.",
+    )
+
     parser.add_argument("--commit", default=os.getenv("GITHUB_SHA", ""))
     args = parser.parse_args(argv)
     if args.top < 1:
         parser.error("--top must be positive")
+
+    if args.min_occurrence < 1 or args.min_cooccurrence < 1:
+        parser.error("Network thresholds must be positive")
+
+    if args.by_prefix and args.command != "keywords":
+        parser.error("--by-prefix requires keywords")
+
+    if args.prefix is not None and args.command not in {
+        "keywords",
+        "networks",
+    }:
+        parser.error("--prefix requires keywords or networks")
+
+    if args.command != "networks" and (
+        args.cross_prefix is not None
+        or args.min_occurrence != 1
+        or args.min_cooccurrence != 1
+    ):
+        parser.error("Network filters require networks")
+
+    cross = (args.cross_prefix[0], args.cross_prefix[1]) if args.cross_prefix else None
+
+    command = "dimensions" if args.by_prefix else args.command
+
     try:
         corpus = read_bibtex(args.input, args.commit)
         errors = validate(corpus.records)
@@ -53,10 +111,20 @@ def main(argv: list[str] | None = None) -> int:
             )
         else:
             generate(
-                corpus, args.output_dir, args.command, args.public_base_url, args.top
+                corpus,
+                args.output_dir,
+                command,
+                args.public_base_url,
+                args.top,
+                prefix=args.prefix,
+                cross_prefix=cross,
+                min_occurrence=args.min_occurrence,
+                min_cooccurrence=args.min_cooccurrence,
             )
+
             print(
-                f"Generated {args.command} from {len(corpus.records)} records in {args.output_dir}"
+                f"Generated {command} from "
+                f"{len(corpus.records)} records in {args.output_dir}"
             )
         return 0
     except (OSError, ValueError) as exc:

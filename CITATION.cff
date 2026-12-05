@@ -11,7 +11,7 @@ message: "If you use this project, please cite it using the information in CITAT
 type: software
 
 title: "se-bibliography"
-version: "0.1.0"
+version: "0.2.0"
 date-released: "2026-12-05"
 
 authors:
@@ -31,7 +31,9 @@ abstract: |
   It is designed to transform BibTeX corpora into descriptive
   statistics, linked reference collections, publication timelines,
   distribution charts, author and keyword analyses, relationship
-  networks and machine-readable datasets.
+  networks, multidimensional heatmaps and machine-readable datasets.
+  Supplied keyword dimensions are discovered automatically and
+  support structural exploration within and across dimensions.
   The toolkit separates bibliographic data acquisition,
   normalization, analysis, rendering and publication to support
   independently executable and composable capabilities.
@@ -56,6 +58,9 @@ keywords:
   - data-visualization
   - network-analysis
   - keyword-analysis
+  - multidimensional-analysis
+  - co-occurrence-analysis
+  - heatmaps
   - co-authorship
   - publication-timelines
   - scholarly-provenance

@@ -17,6 +17,7 @@ class Record:
     url: str = ""
     doi: str = ""
     annotation: str = ""
+    editors: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)

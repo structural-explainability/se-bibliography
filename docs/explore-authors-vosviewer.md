@@ -2,7 +2,12 @@
 
 # Authors Network
 
-Nodes are supplied authors labels; a link counts records containing both labels.
+Nodes are supplied author labels.
+A link counts records containing both labels.
+All supplied labels.
+Minimum records per node: 1.
+Minimum records per link: 1.
+Eligible isolated nodes remain in the data.
 
 Nodes: **3**. Links: **2**.
 
@@ -13,4 +18,4 @@ Nodes: **3**. Links: **2**.
 ---
 
 Source: `references-sample.bib`  
-SHA-256: `c77d67eee428791196f1a49348ecef259a395b49afc408a04523451bcbea7432`
+SHA-256: `9ad22a694e3ac6bfbeac043b2470b50e91f318ad9629fafdd4ed710f2f20d5ed`
