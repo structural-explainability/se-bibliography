@@ -35,7 +35,7 @@ def reference(record: Record) -> str:
         authors = "Author or editor not recorded"
     year = str(record.year) if record.year is not None else "Year not recorded"
     return f"- {authors} ({year}). {title}." + (
-        f" — {md(record.annotation)}" if record.annotation else ""
+        f" {md(record.annotation)}" if record.annotation else ""
     )
 
 

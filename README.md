@@ -48,6 +48,7 @@ The source bibliography stays independent of analysis and visualization tools.
 | Networks   | Relationships supported by bibliographic evidence     |
 | References | Accessible, linked scholarly reference collections    |
 | Dimensions | Associations across bibliographic metadata dimensions |
+| Coverage   | Observed dimensions, pairs, sections and metadata     |
 
 ## Output Formats
 
@@ -113,6 +114,7 @@ uvx se-bibliography authors
 uvx se-bibliography keywords
 uvx se-bibliography dimensions
 uvx se-bibliography networks
+uvx se-bibliography coverage
 uvx se-bibliography export
 uvx se-bibliography build
 ```
@@ -127,10 +129,17 @@ Supplied keyword prefixes are discovered automatically.
 
 ```shell
 uvx se-bibliography dimensions
-uvx se-bibliography keywords --prefix topic
-uvx se-bibliography networks --cross-prefix domain method
-uvx se-bibliography networks --min-cooccurrence 2
+uvx se-bibliography networks --each-prefix
+uvx se-bibliography networks --each-prefix --min-cooccurrence 2
+uvx se-bibliography coverage
 ```
+
+`--each-prefix` generates one network per discovered prefix
+and one per pair of prefixes, with an index page.
+Repositories and workflows never name their own prefixes.
+
+For ad hoc exploration, `--prefix <prefix>` and
+`--cross-prefix <left> <right>` select a single dimension or pair.
 
 Keyword dimensions support frequency distributions,
 cross-dimensional heatmaps, and associations with

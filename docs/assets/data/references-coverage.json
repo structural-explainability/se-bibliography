@@ -1,0 +1,93 @@
+{
+  "provenance": {
+    "source": "references-sample.bib",
+    "sha256": "e4c64f7bc98ab4a7cef32ec1dc5a3999843a50968aa885b5bdc8702bfb321d4b",
+    "commit": null
+  },
+  "prefixes": {
+    "domain": {
+      "labels": 2,
+      "records": 5,
+      "single_record_labels": 0,
+      "single_record_label_list": []
+    },
+    "method": {
+      "labels": 2,
+      "records": 5,
+      "single_record_labels": 0,
+      "single_record_label_list": []
+    },
+    "topic": {
+      "labels": 4,
+      "records": 5,
+      "single_record_labels": 0,
+      "single_record_label_list": []
+    }
+  },
+  "prefix_pairs": {
+    "domain × method": {
+      "possible_pairs": 4,
+      "observed_pairs": 4,
+      "unobserved_pairs": 0,
+      "observed_share": 1.0
+    },
+    "domain × topic": {
+      "possible_pairs": 8,
+      "observed_pairs": 6,
+      "unobserved_pairs": 2,
+      "observed_share": 0.75
+    },
+    "method × topic": {
+      "possible_pairs": 8,
+      "observed_pairs": 7,
+      "unobserved_pairs": 1,
+      "observed_share": 0.875
+    }
+  },
+  "sections": {
+    "Foundations": {
+      "records": 3,
+      "domain": 1,
+      "method": 2,
+      "topic": 3
+    },
+    "Applications": {
+      "records": 2,
+      "domain": 1,
+      "method": 2,
+      "topic": 3
+    }
+  },
+  "metadata": {
+    "missing_doi": [
+      "sample2000",
+      "sample2010",
+      "sample2015",
+      "sample2020",
+      "sample2026"
+    ],
+    "missing_url": [
+      "sample2000",
+      "sample2010",
+      "sample2015",
+      "sample2020",
+      "sample2026"
+    ],
+    "missing_doi_and_url": [
+      "sample2000",
+      "sample2010",
+      "sample2015",
+      "sample2020",
+      "sample2026"
+    ],
+    "missing_annotation": [
+      "sample2000",
+      "sample2010",
+      "sample2015",
+      "sample2020",
+      "sample2026"
+    ],
+    "missing_keywords": [],
+    "missing_year": []
+  }
+}

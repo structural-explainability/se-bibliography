@@ -10,6 +10,12 @@ from urllib.parse import quote
 
 from se_bibliography.adapters.vosviewer import vosviewer_data
 from se_bibliography.analysis.authors import author_counts
+from se_bibliography.analysis.coverage import (
+    metadata_coverage,
+    pair_coverage,
+    prefix_coverage,
+    section_coverage,
+)
 from se_bibliography.analysis.dimensions import (
     Matrix,
     context_matrix,
@@ -45,6 +51,7 @@ COMMANDS = (
     "keywords",
     "dimensions",
     "networks",
+    "coverage",
     "export",
 )
 
@@ -67,6 +74,7 @@ def generate(
     cross_prefix: tuple[str, str] | None = None,
     min_occurrence: int = 1,
     min_cooccurrence: int = 1,
+    each_prefix: bool = False,
 ) -> None:
     """Generate various views and exports from a read-only corpus."""
     if top < 1 or min_occurrence < 1 or min_cooccurrence < 1:
@@ -76,9 +84,15 @@ def generate(
         raise ValueError("A keyword prefix requires keywords or networks")
 
     if command != "networks" and (
-        cross_prefix is not None or min_occurrence != 1 or min_cooccurrence != 1
+        cross_prefix is not None
+        or each_prefix
+        or min_occurrence != 1
+        or min_cooccurrence != 1
     ):
         raise ValueError("Network filters require the networks command")
+
+    if each_prefix and (prefix is not None or cross_prefix is not None):
+        raise ValueError("Discovered prefix networks exclude explicit prefixes")
 
     records = corpus.records
     prefixes = keyword_prefixes(records)
@@ -186,6 +200,7 @@ def generate(
     if command == "build":
         for name in COMMANDS:
             generate(corpus, out, name, public_base_url, top)
+        generate(corpus, out, "networks", public_base_url, top, each_prefix=True)
         return
     if command == "summary":
         metrics = summarize(records)
@@ -446,6 +461,58 @@ def generate(
             "\n\n".join(parts),
         )
 
+    elif command == "networks" and each_prefix:
+        # WHY: Discover dimensions so repositories never name their own prefixes.
+        selections: list[tuple[str, str | None, tuple[str, str] | None]] = [
+            (item, item, None) for item in prefixes
+        ]
+        selections.extend(
+            (f"{left} × {right}", None, (left, right))
+            for left, right in combinations(prefixes, 2)
+        )
+        rows = ["| Network | Selection |", "| --- | --- |"]
+
+        for label, item, pair in selections:
+            generate(
+                corpus,
+                out,
+                "networks",
+                public_base_url,
+                top,
+                prefix=item,
+                cross_prefix=pair,
+                min_occurrence=min_occurrence,
+                min_cooccurrence=min_cooccurrence,
+            )
+            suffix = (
+                f"-prefix-{artifact_token(item)}"
+                if item is not None
+                else "-cross-" + "-".join(artifact_token(p) for p in sorted(pair or ()))
+            )
+            if min_occurrence != 1 or min_cooccurrence != 1:
+                suffix += f"-n{min_occurrence}-e{min_cooccurrence}"
+            page_name = f"explore-keywords-vosviewer{suffix}.md"
+            kind = "Within prefix" if item is not None else "Cross-prefix"
+            rows.append(f"| [{md(label)}]({page_name}) | {kind} |")
+
+        thresholds = (
+            f"-n{min_occurrence}-e{min_cooccurrence}"
+            if min_occurrence != 1 or min_cooccurrence != 1
+            else ""
+        )
+        page(
+            f"explore-keyword-networks{thresholds}.md",
+            "Keyword Networks by Dimension",
+            "Keyword prefixes are discovered from supplied labels.\n"
+            "One network is generated for each prefix "
+            "and for each pair of prefixes.\n\n"
+            + (
+                "\n".join(rows)
+                if prefixes
+                else "No prefixed keyword labels were found."
+            ),
+        )
+
     elif command == "networks":
         suffix = ""
         selection = "All supplied labels."
@@ -539,6 +606,99 @@ def generate(
                 + f"[Network JSON](assets/data/{filename})"
                 + link,
             )
+    elif command == "coverage":
+        by_prefix = prefix_coverage(records)
+        pairs = pair_coverage(records)
+        sections = section_coverage(records)
+        metadata = metadata_coverage(records)
+
+        write_json(
+            data / "references-coverage.json",
+            {
+                "provenance": provenance,
+                "prefixes": by_prefix,
+                "prefix_pairs": pairs,
+                "sections": sections,
+                "metadata": metadata,
+            },
+        )
+        write_counts(
+            data / "references-coverage-single-record-labels.csv",
+            {p: v["single_record_labels"] for p, v in by_prefix.items()},
+        )
+
+        prefix_rows = [
+            "| Prefix | Labels | Records | Single-record labels |",
+            "| --- | ---: | ---: | ---: |",
+            *(
+                f"| {md(p)} | {v['labels']} | {v['records']} "
+                f"| {v['single_record_labels']} |"
+                for p, v in by_prefix.items()
+            ),
+        ]
+        pair_rows = [
+            "| Prefix pair | Possible | Observed | Unobserved | Observed share |",
+            "| --- | ---: | ---: | ---: | ---: |",
+            *(
+                f"| {md(k)} | {v['possible_pairs']} | {v['observed_pairs']} "
+                f"| {v['unobserved_pairs']} | {v['observed_share']:.0%} |"
+                for k, v in pairs.items()
+            ),
+        ]
+        prefix_names = list(by_prefix)
+        section_rows = [
+            "| Section | Records | " + " | ".join(md(p) for p in prefix_names) + " |",
+            "| --- | ---: |" + " ---: |" * len(prefix_names),
+            *(
+                f"| {md(name)} | {row['records']} | "
+                + " | ".join(str(row[p]) for p in prefix_names)
+                + " |"
+                for name, row in sections.items()
+            ),
+        ]
+        single_lists = "\n\n".join(
+            f"**{md(p)}**: "
+            + ", ".join(f"`{label}`" for label in v["single_record_label_list"])
+            for p, v in by_prefix.items()
+            if v["single_record_label_list"]
+        )
+        metadata_rows = [
+            "| Field | Records | Keys |",
+            "| --- | ---: | --- |",
+            *(
+                f"| {k.replace('_', ' ').capitalize()} | {len(v)} | "
+                + ", ".join(f"`{key}`" for key in v)
+                + " |"
+                for k, v in metadata.items()
+            ),
+        ]
+
+        page(
+            "explore-coverage.md",
+            "Coverage",
+            "\n\n".join(
+                [
+                    (
+                        "Coverage describes supplied metadata only.\n"
+                        "Keyword prefixes are discovered from supplied labels.\n"
+                        "Unobserved pairs are absent from this collection; "
+                        "absence does not establish absence in the literature."
+                    ),
+                    "## Keyword dimensions",
+                    "\n".join(prefix_rows),
+                    "## Cross-prefix pairs",
+                    "\n".join(pair_rows) if pairs else "Fewer than two prefixes.",
+                    "## Distinct labels per section",
+                    "\n".join(section_rows),
+                    "## Single-record labels",
+                    single_lists or "None.",
+                    "## Metadata completeness",
+                    "\n".join(metadata_rows),
+                    "[Complete JSON](assets/data/references-coverage.json)",
+                ]
+            ),
+        )
+
     elif command == "export":
         write_json(
             data / "references-records.json",

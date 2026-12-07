@@ -1,0 +1,56 @@
+{
+  "network": {
+    "items": [
+      {
+        "id": 1,
+        "label": "domain:applications",
+        "weights": {
+          "Documents": 2
+        }
+      },
+      {
+        "id": 2,
+        "label": "domain:foundations",
+        "weights": {
+          "Documents": 3
+        }
+      },
+      {
+        "id": 3,
+        "label": "method:analogy",
+        "weights": {
+          "Documents": 2
+        }
+      },
+      {
+        "id": 4,
+        "label": "method:deduction",
+        "weights": {
+          "Documents": 3
+        }
+      }
+    ],
+    "links": [
+      {
+        "source_id": 2,
+        "target_id": 3,
+        "strength": 1
+      },
+      {
+        "source_id": 2,
+        "target_id": 4,
+        "strength": 2
+      },
+      {
+        "source_id": 3,
+        "target_id": 1,
+        "strength": 1
+      },
+      {
+        "source_id": 4,
+        "target_id": 1,
+        "strength": 1
+      }
+    ]
+  }
+}

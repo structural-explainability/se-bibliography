@@ -1,0 +1,13 @@
+{
+  "source": "references-sample.bib",
+  "sha256": "e4c64f7bc98ab4a7cef32ec1dc5a3999843a50968aa885b5bdc8702bfb321d4b",
+  "commit": null,
+  "field": "keywords",
+  "prefix": null,
+  "cross_prefix": [
+    "domain",
+    "topic"
+  ],
+  "min_occurrence": 1,
+  "min_cooccurrence": 1
+}

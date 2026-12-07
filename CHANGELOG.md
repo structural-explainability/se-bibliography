@@ -13,6 +13,29 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
+## [0.4.0] - 2026-12-06
+
+### Added
+
+- `networks --each-prefix` generates within-prefix and cross-prefix
+  networks for every discovered keyword prefix, with an index page.
+- `coverage` command reporting labels and single-record labels per prefix,
+  observed versus possible cross-prefix pairs, distinct labels per section,
+  and records missing DOI, URL, annotation, keywords or year.
+- `build` includes coverage and discovered prefix networks.
+- Regression tests for discovered networks and coverage reporting.
+
+### Changed
+
+- Documentation examples no longer name specific keyword prefixes.
+
+### Compatibility
+
+- `--prefix` and `--cross-prefix` remain available for ad hoc exploration.
+- Existing outputs and filenames are unchanged.
+
+---
+
 ## [0.3.0] - 2026-12-06
 
 ### Added
@@ -249,7 +272,7 @@ uv run python -m pytest
 uv run python -m zensical build
 ```
 
-Test generation.
+Test generation of docs/ pages.
 
 ```shell
 # generate example page for docs/
@@ -295,7 +318,8 @@ And delete the associated GitHub Release if available.
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/se-bibliography/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/structural-explainability/se-bibliography/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/structural-explainability/se-bibliography/releases/tag/v0.4.0
 [0.3.0]: https://github.com/structural-explainability/se-bibliography/releases/tag/v0.3.0
 [0.2.0]: https://github.com/structural-explainability/se-bibliography/releases/tag/v0.2.0
 [0.1.0]: https://github.com/structural-explainability/se-bibliography/releases/tag/v0.1.0

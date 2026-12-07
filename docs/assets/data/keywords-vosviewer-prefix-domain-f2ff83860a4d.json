@@ -1,0 +1,21 @@
+{
+  "network": {
+    "items": [
+      {
+        "id": 1,
+        "label": "domain:applications",
+        "weights": {
+          "Documents": 2
+        }
+      },
+      {
+        "id": 2,
+        "label": "domain:foundations",
+        "weights": {
+          "Documents": 3
+        }
+      }
+    ],
+    "links": []
+  }
+}

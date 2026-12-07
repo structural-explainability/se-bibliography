@@ -46,6 +46,12 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     selection.add_argument(
+        "--each-prefix",
+        action="store_true",
+        help="Generate networks for every discovered prefix and prefix pair.",
+    )
+
+    selection.add_argument(
         "--by-prefix",
         action="store_true",
         help="Alias for dimensions when used with keywords.",
@@ -84,6 +90,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command != "networks" and (
         args.cross_prefix is not None
+        or args.each_prefix
         or args.min_occurrence != 1
         or args.min_cooccurrence != 1
     ):
@@ -120,6 +127,7 @@ def main(argv: list[str] | None = None) -> int:
                 cross_prefix=cross,
                 min_occurrence=args.min_occurrence,
                 min_cooccurrence=args.min_cooccurrence,
+                each_prefix=args.each_prefix,
             )
 
             print(

@@ -1,0 +1,21 @@
+{
+  "network": {
+    "items": [
+      {
+        "id": 1,
+        "label": "method:analogy",
+        "weights": {
+          "Documents": 2
+        }
+      },
+      {
+        "id": 2,
+        "label": "method:deduction",
+        "weights": {
+          "Documents": 3
+        }
+      }
+    ],
+    "links": []
+  }
+}
