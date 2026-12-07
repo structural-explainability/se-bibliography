@@ -13,6 +13,34 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
+## [0.5.0] - 2026-12-07
+
+### Changed
+
+- Generated explore pages are written as `explore-<name>/index.md`
+  instead of `explore-<name>.md`.
+  Published URLs are unchanged (`/explore-<name>/`).
+- Relative asset, chart and page links resolve identically
+  in the source `docs/` tree and the built site,
+  so repository link checkers no longer report embedded chart paths as missing.
+- `overview.md` remains at the documentation root for snippet inclusion.
+
+### Fixed
+
+- Embedded chart `<iframe>` paths reported as missing by repository link checks.
+
+### Removed
+
+- Flat `explore-*.md` pages from earlier versions are removed on regeneration
+  when they carry the generated-file marker. Hand-written files are kept.
+
+### Added
+
+- Regression test that every relative link and iframe source
+  in generated pages resolves from the page file.
+
+---
+
 ## [0.4.0] - 2026-12-06
 
 ### Added
@@ -318,7 +346,8 @@ And delete the associated GitHub Release if available.
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/se-bibliography/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/structural-explainability/se-bibliography/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/structural-explainability/se-bibliography/releases/tag/v0.5.0
 [0.4.0]: https://github.com/structural-explainability/se-bibliography/releases/tag/v0.4.0
 [0.3.0]: https://github.com/structural-explainability/se-bibliography/releases/tag/v0.3.0
 [0.2.0]: https://github.com/structural-explainability/se-bibliography/releases/tag/v0.2.0

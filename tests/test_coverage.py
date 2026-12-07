@@ -88,18 +88,25 @@ def test_each_prefix_networks(tmp_path: Path) -> None:
 
     for item in ("alpha", "beta", "gamma"):
         assert (
-            tmp_path / f"explore-keywords-vosviewer-prefix-{artifact_token(item)}.md"
+            tmp_path
+            / f"explore-keywords-vosviewer-prefix-{artifact_token(item)}"
+            / "index.md"
         ).is_file()
 
     for left, right in (("alpha", "beta"), ("alpha", "gamma"), ("beta", "gamma")):
         stem = (
             f"keywords-vosviewer-cross-{artifact_token(left)}-{artifact_token(right)}"
         )
-        assert (tmp_path / f"explore-{stem}.md").is_file()
+        assert (tmp_path / f"explore-{stem}" / "index.md").is_file()
 
-    index = (tmp_path / "explore-keyword-networks.md").read_text(encoding="utf-8")
+    index = (tmp_path / "explore-keyword-networks" / "index.md").read_text(
+        encoding="utf-8"
+    )
     assert "alpha × beta" in index
-    assert f"prefix-{artifact_token('gamma')}.md" in index
+    assert (
+        f"../explore-keywords-vosviewer-prefix-{artifact_token('gamma')}/index.md"
+        in index
+    )
 
 
 def test_build_includes_coverage_and_discovered_networks(tmp_path: Path) -> None:
@@ -109,8 +116,8 @@ def test_build_includes_coverage_and_discovered_networks(tmp_path: Path) -> None
         (tmp_path / "assets/data/references-coverage.json").read_text(encoding="utf-8")
     )
     assert data["prefixes"]["alpha"]["labels"] == 2
-    assert (tmp_path / "explore-coverage.md").is_file()
-    assert (tmp_path / "explore-keyword-networks.md").is_file()
+    assert (tmp_path / "explore-coverage" / "index.md").is_file()
+    assert (tmp_path / "explore-keyword-networks" / "index.md").is_file()
 
 
 def test_each_prefix_rejects_explicit_prefix(tmp_path: Path) -> None:
@@ -126,6 +133,6 @@ def test_cli_each_prefix(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Non
     monkeypatch.setattr(cli, "read_bibtex", lambda path, commit: corpus())
 
     assert cli.main(["networks", "--each-prefix", "--output-dir", str(tmp_path)]) == 0
-    assert (tmp_path / "explore-keyword-networks.md").is_file()
+    assert (tmp_path / "explore-keyword-networks" / "index.md").is_file()
     assert cli.main(["coverage", "--output-dir", str(tmp_path)]) == 0
-    assert (tmp_path / "explore-coverage.md").is_file()
+    assert (tmp_path / "explore-coverage" / "index.md").is_file()

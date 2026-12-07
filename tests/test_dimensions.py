@@ -167,13 +167,17 @@ def test_dimensions_and_independent_outputs(tmp_path: Path) -> None:
         "https://example.org/bib/",
     )
 
-    page = (tmp_path / "explore-keyword-dimensions.md").read_text(encoding="utf-8")
+    page = (tmp_path / "explore-keyword-dimensions" / "index.md").read_text(
+        encoding="utf-8"
+    )
 
     assert "Prefix: topic" in page
     assert "Section × topic" in page
     assert 'src="../assets/html/' in page
 
-    keywords_page = (tmp_path / "explore-keywords.md").read_text(encoding="utf-8")
+    keywords_page = (tmp_path / "explore-keywords" / "index.md").read_text(
+        encoding="utf-8"
+    )
 
     assert "Keyword co-occurrence" in keywords_page
 
@@ -229,7 +233,7 @@ def test_dimensions_and_independent_outputs(tmp_path: Path) -> None:
     )
 
     assert (
-        tmp_path / f"explore-keywords-prefix-{artifact_token('method')}.md"
+        tmp_path / f"explore-keywords-prefix-{artifact_token('method')}" / "index.md"
     ).is_file()
 
 
@@ -247,7 +251,7 @@ def test_cli_prefix_options(
 
     assert cli.main(["keywords", "--by-prefix", "--output-dir", str(tmp_path)]) == 0
 
-    assert (tmp_path / "explore-keyword-dimensions.md").is_file()
+    assert (tmp_path / "explore-keyword-dimensions" / "index.md").is_file()
 
     assert (
         cli.main(

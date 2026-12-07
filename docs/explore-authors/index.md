@@ -7,7 +7,7 @@ Charts show up to 20 labels.
 The table contains all labels.
 Author labels do not establish personal identity.
 
-![Author labels](assets/images/references-authors-bar.svg)
+![Author labels](../assets/images/references-authors-bar.svg)
 
 <iframe
   src="../assets/html/references-authors.html"
@@ -17,7 +17,7 @@ Author labels do not establish personal identity.
   style="width: 100%; border: 0;"
 ></iframe>
 
-[Open interactive chart](assets/html/references-authors.html)
+[Open interactive chart](../assets/html/references-authors.html)
 
 | Label | Records |
 | --- | ---: |

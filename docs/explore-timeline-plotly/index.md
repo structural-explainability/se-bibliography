@@ -4,7 +4,7 @@
 
 Records without a four-digit publication year: **0**.
 
-![Publications by decade](assets/images/references-timeline-bar.svg)
+![Publications by decade](../assets/images/references-timeline-bar.svg)
 
 <iframe
   src="../assets/html/references-timeline-year.html"
@@ -14,7 +14,7 @@ Records without a four-digit publication year: **0**.
   style="width: 100%; border: 0;"
 ></iframe>
 
-[Open interactive chart](assets/html/references-timeline-year.html)
+[Open interactive chart](../assets/html/references-timeline-year.html)
 
 <iframe
   src="../assets/html/references-timeline-cumulative.html"
@@ -24,7 +24,7 @@ Records without a four-digit publication year: **0**.
   style="width: 100%; border: 0;"
 ></iframe>
 
-[Open interactive chart](assets/html/references-timeline-cumulative.html)
+[Open interactive chart](../assets/html/references-timeline-cumulative.html)
 
 | Label | Records |
 | --- | ---: |

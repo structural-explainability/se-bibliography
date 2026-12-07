@@ -48,18 +48,18 @@ Links represent co-occurrence within references.
 <details markdown="1">
 <summary>Explore All Analytical Views</summary>
 
-| View                                                         | Illuminates                                      |
-| ------------------------------------------------------------ | ------------------------------------------------ |
-| [Overview](overview.md)                                      | Corpus characteristics and linked references     |
-| [Research Areas](explore-sections.md)                        | Organization and distribution of knowledge       |
-| [Publication Timeline](explore-timeline-plotly.md)           | Historical development                           |
-| [Authors](explore-authors.md)                                | Authorship patterns                              |
-| [Keywords](explore-keywords.md)                              | Recurring concepts and terminology               |
-| [Author Network](explore-authors-vosviewer.md)               | Scholarly collaboration                          |
-| [Keyword Network](explore-keywords-vosviewer.md)             | Conceptual relationships                         |
-| [Keyword Dimensions](explore-keyword-dimensions.md)          | Associations across supplied metadata dimensions |
-| [Keyword Networks by Dimension](explore-keyword-networks.md) | Networks for each discovered prefix and pair     |
-| [Coverage](explore-coverage.md)                              | Observed dimensions, pairs and metadata          |
+| View                                                               | Illuminates                                      |
+| ------------------------------------------------------------------ | ------------------------------------------------ |
+| [Overview](overview.md)                                            | Corpus characteristics and linked references     |
+| [Research Areas](explore-sections/index.md)                        | Organization and distribution of knowledge       |
+| [Publication Timeline](explore-timeline-plotly/index.md)           | Historical development                           |
+| [Authors](explore-authors/index.md)                                | Authorship patterns                              |
+| [Keywords](explore-keywords/index.md)                              | Recurring concepts and terminology               |
+| [Author Network](explore-authors-vosviewer/index.md)               | Scholarly collaboration                          |
+| [Keyword Network](explore-keywords-vosviewer/index.md)             | Conceptual relationships                         |
+| [Keyword Dimensions](explore-keyword-dimensions/index.md)          | Associations across supplied metadata dimensions |
+| [Keyword Networks by Dimension](explore-keyword-networks/index.md) | Networks for each discovered prefix and pair     |
+| [Coverage](explore-coverage/index.md)                              | Observed dimensions, pairs and metadata          |
 
 </details>
 

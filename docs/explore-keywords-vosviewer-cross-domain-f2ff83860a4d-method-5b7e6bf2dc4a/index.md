@@ -20,7 +20,7 @@ Nodes: **4**. Links: **4**.
   style="width: 100%; border: 0;"
 ></iframe>
 
-[Network JSON](assets/data/keywords-vosviewer-cross-domain-f2ff83860a4d-method-5b7e6bf2dc4a.json)
+[Network JSON](../assets/data/keywords-vosviewer-cross-domain-f2ff83860a4d-method-5b7e6bf2dc4a.json)
 
 [Explore in VOSviewer Online](https://app.vosviewer.com/?json=https%3A%2F%2Fstructural-explainability.github.io%2Fse-bibliography%2Fassets%2Fdata%2Fkeywords-vosviewer-cross-domain-f2ff83860a4d-method-5b7e6bf2dc4a.json)
 

@@ -7,7 +7,7 @@ Charts show up to 20 labels.
 The table contains all labels.
 Keyword co-occurrence does not establish semantic equivalence.
 
-![Keyword labels](assets/images/references-keywords-bar.svg)
+![Keyword labels](../assets/images/references-keywords-bar.svg)
 
 <iframe
   src="../assets/html/references-keywords.html"
@@ -17,7 +17,7 @@ Keyword co-occurrence does not establish semantic equivalence.
   style="width: 100%; border: 0;"
 ></iframe>
 
-[Open interactive chart](assets/html/references-keywords.html)
+[Open interactive chart](../assets/html/references-keywords.html)
 
 | Label | Records |
 | --- | ---: |

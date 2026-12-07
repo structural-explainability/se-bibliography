@@ -44,7 +44,7 @@ None.
 | Missing keywords | 0 | |
 | Missing year | 0 | |
 
-[Complete JSON](assets/data/references-coverage.json)
+[Complete JSON](../assets/data/references-coverage.json)
 
 ---
 

@@ -20,7 +20,7 @@ Nodes: **3**. Links: **2**.
   style="width: 100%; border: 0;"
 ></iframe>
 
-[Network JSON](assets/data/authors-vosviewer.json)
+[Network JSON](../assets/data/authors-vosviewer.json)
 
 [Explore in VOSviewer Online](https://app.vosviewer.com/?json=https%3A%2F%2Fstructural-explainability.github.io%2Fse-bibliography%2Fassets%2Fdata%2Fauthors-vosviewer.json)
 

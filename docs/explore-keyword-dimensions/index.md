@@ -15,7 +15,7 @@ Associations do not establish semantic equivalence or influence.
 
 ## Prefix: domain
 
-![Keywords: domain](assets/images/references-dimensions-domain-f2ff83860a4d-bar.svg)
+![Keywords: domain](../assets/images/references-dimensions-domain-f2ff83860a4d-bar.svg)
 
 <iframe
   src="../assets/html/references-dimensions-domain-f2ff83860a4d.html"
@@ -25,7 +25,7 @@ Associations do not establish semantic equivalence or influence.
   style="width: 100%; border: 0;"
 ></iframe>
 
-[Open interactive chart](assets/html/references-dimensions-domain-f2ff83860a4d.html)
+[Open interactive chart](../assets/html/references-dimensions-domain-f2ff83860a4d.html)
 
 | Label | Records |
 | --- | ---: |
@@ -34,7 +34,7 @@ Associations do not establish semantic equivalence or influence.
 
 ## Prefix: method
 
-![Keywords: method](assets/images/references-dimensions-method-5b7e6bf2dc4a-bar.svg)
+![Keywords: method](../assets/images/references-dimensions-method-5b7e6bf2dc4a-bar.svg)
 
 <iframe
   src="../assets/html/references-dimensions-method-5b7e6bf2dc4a.html"
@@ -44,7 +44,7 @@ Associations do not establish semantic equivalence or influence.
   style="width: 100%; border: 0;"
 ></iframe>
 
-[Open interactive chart](assets/html/references-dimensions-method-5b7e6bf2dc4a.html)
+[Open interactive chart](../assets/html/references-dimensions-method-5b7e6bf2dc4a.html)
 
 | Label | Records |
 | --- | ---: |
@@ -53,7 +53,7 @@ Associations do not establish semantic equivalence or influence.
 
 ## Prefix: topic
 
-![Keywords: topic](assets/images/references-dimensions-topic-23d611a6f6f8-bar.svg)
+![Keywords: topic](../assets/images/references-dimensions-topic-23d611a6f6f8-bar.svg)
 
 <iframe
   src="../assets/html/references-dimensions-topic-23d611a6f6f8.html"
@@ -63,7 +63,7 @@ Associations do not establish semantic equivalence or influence.
   style="width: 100%; border: 0;"
 ></iframe>
 
-[Open interactive chart](assets/html/references-dimensions-topic-23d611a6f6f8.html)
+[Open interactive chart](../assets/html/references-dimensions-topic-23d611a6f6f8.html)
 
 | Label | Records |
 | --- | ---: |
@@ -84,11 +84,11 @@ Associations do not establish semantic equivalence or influence.
   style="width: 100%; border: 0;"
 ></iframe>
 
-[Open interactive chart](assets/html/references-matrix-domain-f2ff83860a4d-method-5b7e6bf2dc4a.html)
+[Open interactive chart](../assets/html/references-matrix-domain-f2ff83860a4d-method-5b7e6bf2dc4a.html)
 
-[Complete CSV](assets/data/references-matrix-domain-f2ff83860a4d-method-5b7e6bf2dc4a.csv)
+[Complete CSV](../assets/data/references-matrix-domain-f2ff83860a4d-method-5b7e6bf2dc4a.csv)
 
-[Complete JSON](assets/data/references-matrix-domain-f2ff83860a4d-method-5b7e6bf2dc4a.json)
+[Complete JSON](../assets/data/references-matrix-domain-f2ff83860a4d-method-5b7e6bf2dc4a.json)
 
 ### domain × topic
 
@@ -100,11 +100,11 @@ Associations do not establish semantic equivalence or influence.
   style="width: 100%; border: 0;"
 ></iframe>
 
-[Open interactive chart](assets/html/references-matrix-domain-f2ff83860a4d-topic-23d611a6f6f8.html)
+[Open interactive chart](../assets/html/references-matrix-domain-f2ff83860a4d-topic-23d611a6f6f8.html)
 
-[Complete CSV](assets/data/references-matrix-domain-f2ff83860a4d-topic-23d611a6f6f8.csv)
+[Complete CSV](../assets/data/references-matrix-domain-f2ff83860a4d-topic-23d611a6f6f8.csv)
 
-[Complete JSON](assets/data/references-matrix-domain-f2ff83860a4d-topic-23d611a6f6f8.json)
+[Complete JSON](../assets/data/references-matrix-domain-f2ff83860a4d-topic-23d611a6f6f8.json)
 
 ### method × topic
 
@@ -116,11 +116,11 @@ Associations do not establish semantic equivalence or influence.
   style="width: 100%; border: 0;"
 ></iframe>
 
-[Open interactive chart](assets/html/references-matrix-method-5b7e6bf2dc4a-topic-23d611a6f6f8.html)
+[Open interactive chart](../assets/html/references-matrix-method-5b7e6bf2dc4a-topic-23d611a6f6f8.html)
 
-[Complete CSV](assets/data/references-matrix-method-5b7e6bf2dc4a-topic-23d611a6f6f8.csv)
+[Complete CSV](../assets/data/references-matrix-method-5b7e6bf2dc4a-topic-23d611a6f6f8.csv)
 
-[Complete JSON](assets/data/references-matrix-method-5b7e6bf2dc4a-topic-23d611a6f6f8.json)
+[Complete JSON](../assets/data/references-matrix-method-5b7e6bf2dc4a-topic-23d611a6f6f8.json)
 
 ## Section and year associations
 
@@ -134,11 +134,11 @@ Associations do not establish semantic equivalence or influence.
   style="width: 100%; border: 0;"
 ></iframe>
 
-[Open interactive chart](assets/html/references-matrix-section-domain-f2ff83860a4d.html)
+[Open interactive chart](../assets/html/references-matrix-section-domain-f2ff83860a4d.html)
 
-[Complete CSV](assets/data/references-matrix-section-domain-f2ff83860a4d.csv)
+[Complete CSV](../assets/data/references-matrix-section-domain-f2ff83860a4d.csv)
 
-[Complete JSON](assets/data/references-matrix-section-domain-f2ff83860a4d.json)
+[Complete JSON](../assets/data/references-matrix-section-domain-f2ff83860a4d.json)
 
 ### Year × domain
 
@@ -150,11 +150,11 @@ Associations do not establish semantic equivalence or influence.
   style="width: 100%; border: 0;"
 ></iframe>
 
-[Open interactive chart](assets/html/references-matrix-year-domain-f2ff83860a4d.html)
+[Open interactive chart](../assets/html/references-matrix-year-domain-f2ff83860a4d.html)
 
-[Complete CSV](assets/data/references-matrix-year-domain-f2ff83860a4d.csv)
+[Complete CSV](../assets/data/references-matrix-year-domain-f2ff83860a4d.csv)
 
-[Complete JSON](assets/data/references-matrix-year-domain-f2ff83860a4d.json)
+[Complete JSON](../assets/data/references-matrix-year-domain-f2ff83860a4d.json)
 
 ### Section × method
 
@@ -166,11 +166,11 @@ Associations do not establish semantic equivalence or influence.
   style="width: 100%; border: 0;"
 ></iframe>
 
-[Open interactive chart](assets/html/references-matrix-section-method-5b7e6bf2dc4a.html)
+[Open interactive chart](../assets/html/references-matrix-section-method-5b7e6bf2dc4a.html)
 
-[Complete CSV](assets/data/references-matrix-section-method-5b7e6bf2dc4a.csv)
+[Complete CSV](../assets/data/references-matrix-section-method-5b7e6bf2dc4a.csv)
 
-[Complete JSON](assets/data/references-matrix-section-method-5b7e6bf2dc4a.json)
+[Complete JSON](../assets/data/references-matrix-section-method-5b7e6bf2dc4a.json)
 
 ### Year × method
 
@@ -182,11 +182,11 @@ Associations do not establish semantic equivalence or influence.
   style="width: 100%; border: 0;"
 ></iframe>
 
-[Open interactive chart](assets/html/references-matrix-year-method-5b7e6bf2dc4a.html)
+[Open interactive chart](../assets/html/references-matrix-year-method-5b7e6bf2dc4a.html)
 
-[Complete CSV](assets/data/references-matrix-year-method-5b7e6bf2dc4a.csv)
+[Complete CSV](../assets/data/references-matrix-year-method-5b7e6bf2dc4a.csv)
 
-[Complete JSON](assets/data/references-matrix-year-method-5b7e6bf2dc4a.json)
+[Complete JSON](../assets/data/references-matrix-year-method-5b7e6bf2dc4a.json)
 
 ### Section × topic
 
@@ -198,11 +198,11 @@ Associations do not establish semantic equivalence or influence.
   style="width: 100%; border: 0;"
 ></iframe>
 
-[Open interactive chart](assets/html/references-matrix-section-topic-23d611a6f6f8.html)
+[Open interactive chart](../assets/html/references-matrix-section-topic-23d611a6f6f8.html)
 
-[Complete CSV](assets/data/references-matrix-section-topic-23d611a6f6f8.csv)
+[Complete CSV](../assets/data/references-matrix-section-topic-23d611a6f6f8.csv)
 
-[Complete JSON](assets/data/references-matrix-section-topic-23d611a6f6f8.json)
+[Complete JSON](../assets/data/references-matrix-section-topic-23d611a6f6f8.json)
 
 ### Year × topic
 
@@ -214,11 +214,11 @@ Associations do not establish semantic equivalence or influence.
   style="width: 100%; border: 0;"
 ></iframe>
 
-[Open interactive chart](assets/html/references-matrix-year-topic-23d611a6f6f8.html)
+[Open interactive chart](../assets/html/references-matrix-year-topic-23d611a6f6f8.html)
 
-[Complete CSV](assets/data/references-matrix-year-topic-23d611a6f6f8.csv)
+[Complete CSV](../assets/data/references-matrix-year-topic-23d611a6f6f8.csv)
 
-[Complete JSON](assets/data/references-matrix-year-topic-23d611a6f6f8.json)
+[Complete JSON](../assets/data/references-matrix-year-topic-23d611a6f6f8.json)
 
 ---
 

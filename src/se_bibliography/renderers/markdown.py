@@ -88,7 +88,12 @@ def network_embed(url: str, title: str) -> str:
 
 
 def chart_embed(filename: str, title: str, height: int) -> str:
-    """Embed a chart on a root-level page using directory-style site URLs."""
+    """Embed a chart on a page written as ``<page>/index.md``.
+
+    WHY: Raw HTML paths are not rewritten by the site builder, so the page
+    lives one folder below docs/ in both the source tree and the built site.
+    The same ``../assets`` path then resolves in both places.
+    """
     src = f"../assets/html/{filename}"
 
     return "\n".join(
@@ -101,6 +106,6 @@ def chart_embed(filename: str, title: str, height: int) -> str:
             '  style="width: 100%; border: 0;"',
             "></iframe>",
             "",
-            f"[Open interactive chart](assets/html/{filename})",
+            f"[Open interactive chart](../assets/html/{filename})",
         ]
     )

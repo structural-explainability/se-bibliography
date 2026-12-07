@@ -11,7 +11,7 @@ Eligible isolated nodes remain in the data.
 
 Nodes: **2**. Links: **0**.
 
-[Network JSON](assets/data/keywords-vosviewer-prefix-domain-f2ff83860a4d.json)
+[Network JSON](../assets/data/keywords-vosviewer-prefix-domain-f2ff83860a4d.json)
 
 ---
 

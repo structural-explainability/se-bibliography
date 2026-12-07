@@ -2,7 +2,7 @@
 
 # Research Areas
 
-![Research area distribution](assets/images/references-sections-bar.svg)
+![Research area distribution](../assets/images/references-sections-bar.svg)
 
 <iframe
   src="../assets/html/references-sections-bar.html"
@@ -12,7 +12,7 @@
   style="width: 100%; border: 0;"
 ></iframe>
 
-[Open interactive chart](assets/html/references-sections-bar.html)
+[Open interactive chart](../assets/html/references-sections-bar.html)
 
 <iframe
   src="../assets/html/references-sections-pie.html"
@@ -22,7 +22,7 @@
   style="width: 100%; border: 0;"
 ></iframe>
 
-[Open interactive chart](assets/html/references-sections-pie.html)
+[Open interactive chart](../assets/html/references-sections-pie.html)
 
 | Research area | Records |
 | --- | ---: |
