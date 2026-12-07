@@ -16,7 +16,7 @@
 
 <iframe
   src="../assets/html/references-sections-pie.html"
-  title="Research area proportions"
+  title="References by Bibliography Section"
   height="530"
   loading="lazy"
   style="width: 100%; border: 0;"
@@ -26,9 +26,9 @@
 
 | Research area | Records |
 | --- | ---: |
-| [Foundations](#section-1157606ee47522a8) | 2 |
+| [Foundations](#section-1157606ee47522a8) | 3 |
 | [Applications](#section-98e33b0f3104fcf1) | 2 |
-| **Total records** | **4** |
+| **Total records** | **5** |
 
 <a id="section-1157606ee47522a8"></a>
 
@@ -36,6 +36,7 @@
 
 - Smith, Alex (2000). Example Foundations.
 - Smith, Alex; Jones, Morgan (2010). Example Reasoning Methods.
+- Jones, Morgan; Lee, Taylor (2015). Example Structural Foundations.
 
 <a id="section-98e33b0f3104fcf1"></a>
 
@@ -47,4 +48,4 @@
 ---
 
 Source: `references-sample.bib`  
-SHA-256: `9ad22a694e3ac6bfbeac043b2470b50e91f318ad9629fafdd4ed710f2f20d5ed`
+SHA-256: `e4c64f7bc98ab4a7cef32ec1dc5a3999843a50968aa885b5bdc8702bfb321d4b`

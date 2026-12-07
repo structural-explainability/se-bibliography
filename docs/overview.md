@@ -2,9 +2,39 @@
 
 # Bibliography Overview
 
+**5** references · **2** research areas · **8** keyword labels
+
+![References by research area](assets/images/references-summary-bar.svg)
+
+## Keyword Relationships
+
+Nodes represent supplied keyword labels. Links represent co-occurrence within references.
+
+<iframe
+  src="https://app.vosviewer.com/?json=https%3A%2F%2Fstructural-explainability.github.io%2Fse-bibliography%2Fassets%2Fdata%2Freferences-summary-keywords-vosviewer.json&amp;simple_ui=true"
+  title="Keyword Relationships"
+  height="600"
+  loading="lazy"
+  allowfullscreen
+  style="width: 100%; border: 0;"
+></iframe>
+
+[Explore in VOSviewer Online](https://app.vosviewer.com/?json=https%3A%2F%2Fstructural-explainability.github.io%2Fse-bibliography%2Fassets%2Fdata%2Freferences-summary-keywords-vosviewer.json)
+
+## Explore the Collection
+
+| Research area | Records |
+| --- | ---: |
+| [Foundations](#section-1157606ee47522a8) | 3 |
+| [Applications](#section-98e33b0f3104fcf1) | 2 |
+| **Total records** | **5** |
+
+<details markdown="1">
+<summary>Corpus Measures and Completeness</summary>
+
 | Corpus measure | Value |
 | --- | ---: |
-| Records | 4 |
+| Records | 5 |
 | Sections | 2 |
 | Earliest year | 2000 |
 | Latest year | 2026 |
@@ -18,13 +48,7 @@
 | Missing authors and editors | 0 |
 | Missing keywords | 0 |
 
-![References by research area](assets/images/references-summary-bar.svg)
-
-| Research area | Records |
-| --- | ---: |
-| [Foundations](#section-1157606ee47522a8) | 2 |
-| [Applications](#section-98e33b0f3104fcf1) | 2 |
-| **Total records** | **4** |
+</details>
 
 <a id="section-1157606ee47522a8"></a>
 
@@ -32,6 +56,7 @@
 
 - Smith, Alex (2000). Example Foundations.
 - Smith, Alex; Jones, Morgan (2010). Example Reasoning Methods.
+- Jones, Morgan; Lee, Taylor (2015). Example Structural Foundations.
 
 <a id="section-98e33b0f3104fcf1"></a>
 
@@ -43,4 +68,4 @@
 ---
 
 Source: `references-sample.bib`  
-SHA-256: `9ad22a694e3ac6bfbeac043b2470b50e91f318ad9629fafdd4ed710f2f20d5ed`
+SHA-256: `e4c64f7bc98ab4a7cef32ec1dc5a3999843a50968aa885b5bdc8702bfb321d4b`

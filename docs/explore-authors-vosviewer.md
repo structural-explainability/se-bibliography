@@ -11,6 +11,15 @@ Eligible isolated nodes remain in the data.
 
 Nodes: **3**. Links: **2**.
 
+<iframe
+  src="https://app.vosviewer.com/?json=https%3A%2F%2Fstructural-explainability.github.io%2Fse-bibliography%2Fassets%2Fdata%2Fauthors-vosviewer.json&amp;simple_ui=true"
+  title="Authors Network"
+  height="600"
+  loading="lazy"
+  allowfullscreen
+  style="width: 100%; border: 0;"
+></iframe>
+
 [Network JSON](assets/data/authors-vosviewer.json)
 
 [Explore in VOSviewer Online](https://app.vosviewer.com/?json=https%3A%2F%2Fstructural-explainability.github.io%2Fse-bibliography%2Fassets%2Fdata%2Fauthors-vosviewer.json)
@@ -18,4 +27,4 @@ Nodes: **3**. Links: **2**.
 ---
 
 Source: `references-sample.bib`  
-SHA-256: `9ad22a694e3ac6bfbeac043b2470b50e91f318ad9629fafdd4ed710f2f20d5ed`
+SHA-256: `e4c64f7bc98ab4a7cef32ec1dc5a3999843a50968aa885b5bdc8702bfb321d4b`

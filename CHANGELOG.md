@@ -13,6 +13,46 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
+## [0.3.0] - 2026-12-06
+
+### Added
+
+- Embedded interactive VOSviewer author and keyword networks.
+- Embedded within-prefix, cross-prefix and filtered network visualizations.
+- Independently generated keyword network previews with provenance.
+- Interactive bibliography section distribution on the toolkit home page.
+- Optional categorical color palette for SVG bar charts.
+- Regression tests for embedded network generation.
+
+### Changed
+
+- Visualization-first bibliography overviews.
+- Prominent summary counts for references, sections and keyword labels.
+- Color-coded bibliography section distributions.
+- Collapsible detailed corpus measures and completeness information.
+- Collapsible analytical view navigation on the toolkit home page.
+- More precise terminology for bibliography section distributions.
+- Expanded synthetic demonstration bibliography.
+
+### Compatibility
+
+- Existing CLI commands and analytical outputs remain supported.
+- Existing network JSON exports and standalone VOSviewer links are retained.
+- Independent generation commands remain independently executable.
+- No additional dependencies or source bibliography changes required.
+
+### Limitations
+
+- Embedded VOSviewer networks require publicly accessible network data
+  and access to VOSviewer Online.
+- Local previews of embedded networks use published network data.
+- Bibliography sections represent curator-assigned groupings,
+  not authoritative classifications of scholarly knowledge.
+- Keyword co-occurrence does not establish semantic equivalence,
+  causation or intellectual influence.
+
+---
+
 ## [0.2.0] - 2026-12-05
 
 ### Added
@@ -194,11 +234,11 @@ uvx prek install --force
 uvx prek update
 
 # run git hooks
-git add -A
+git add .
 uvx prek run --all-files
 
 # repeat if changes were made
-git add -A
+git add .
 uvx prek run --all-files
 
 # run common chores
@@ -232,7 +272,7 @@ uvx twine check dist/*
 ### Task 3. Commit, push, tag
 
 ```shell
-git add -A
+git add .
 git commit -m "Prepare X.Y.Z"
 git push -u origin main
 ```
@@ -255,7 +295,8 @@ And delete the associated GitHub Release if available.
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/se-bibliography/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/structural-explainability/se-bibliography/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/structural-explainability/se-bibliography/releases/tag/v0.3.0
 [0.2.0]: https://github.com/structural-explainability/se-bibliography/releases/tag/v0.2.0
 [0.1.0]: https://github.com/structural-explainability/se-bibliography/releases/tag/v0.1.0
 

@@ -12,7 +12,7 @@
         "id": 2,
         "label": "domain:foundations",
         "weights": {
-          "Documents": 2
+          "Documents": 3
         }
       },
       {
@@ -26,21 +26,21 @@
         "id": 4,
         "label": "method:deduction",
         "weights": {
-          "Documents": 2
+          "Documents": 3
         }
       },
       {
         "id": 5,
         "label": "topic:abstraction",
         "weights": {
-          "Documents": 1
+          "Documents": 2
         }
       },
       {
         "id": 6,
         "label": "topic:composition",
         "weights": {
-          "Documents": 2
+          "Documents": 3
         }
       },
       {
@@ -72,17 +72,17 @@
       {
         "source_id": 2,
         "target_id": 4,
-        "strength": 1
+        "strength": 2
       },
       {
         "source_id": 2,
         "target_id": 5,
-        "strength": 1
+        "strength": 2
       },
       {
         "source_id": 2,
         "target_id": 6,
-        "strength": 1
+        "strength": 2
       },
       {
         "source_id": 2,
@@ -112,12 +112,12 @@
       {
         "source_id": 4,
         "target_id": 5,
-        "strength": 1
+        "strength": 2
       },
       {
         "source_id": 4,
         "target_id": 6,
-        "strength": 1
+        "strength": 2
       },
       {
         "source_id": 4,
@@ -127,6 +127,11 @@
       {
         "source_id": 4,
         "target_id": 8,
+        "strength": 1
+      },
+      {
+        "source_id": 5,
+        "target_id": 6,
         "strength": 1
       },
       {

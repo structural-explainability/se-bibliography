@@ -5,14 +5,14 @@
         "id": 1,
         "label": "Jones, Morgan",
         "weights": {
-          "Documents": 2
+          "Documents": 3
         }
       },
       {
         "id": 2,
         "label": "Lee, Taylor",
         "weights": {
-          "Documents": 2
+          "Documents": 3
         }
       },
       {
@@ -27,7 +27,7 @@
       {
         "source_id": 1,
         "target_id": 2,
-        "strength": 1
+        "strength": 2
       },
       {
         "source_id": 3,

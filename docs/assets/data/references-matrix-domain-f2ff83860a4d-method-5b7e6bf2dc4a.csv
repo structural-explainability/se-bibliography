@@ -2,4 +2,4 @@ row,column,records
 domain:applications,method:analogy,1
 domain:applications,method:deduction,1
 domain:foundations,method:analogy,1
-domain:foundations,method:deduction,1
+domain:foundations,method:deduction,2

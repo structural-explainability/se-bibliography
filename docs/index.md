@@ -18,6 +18,36 @@ resource for research, education and discovery.
 The following views demonstrate the analytical capabilities
 of `se-bibliography` using a sample bibliography.
 
+Each reference belongs to one bibliography section.
+The chart shows the proportion of all references assigned to each section.
+
+<iframe
+  src="assets/html/references-sections-pie.html"
+  title="References by Bibliography Section"
+  height="530"
+  loading="lazy"
+  style="width: 100%; border: 0;">
+</iframe>
+
+[Open interactive chart](assets/html/references-sections-pie.html)
+
+### Keyword Relationships
+
+Explore relationships among supplied keyword labels.
+Links represent co-occurrence within references.
+
+<iframe
+  src="https://app.vosviewer.com/?json=https%3A%2F%2Fstructural-explainability.github.io%2Fse-bibliography%2Fassets%2Fdata%2Fkeywords-vosviewer.json&amp;simple_ui=true"
+  title="Keyword Relationships"
+  height="600"
+  loading="lazy"
+  allowfullscreen
+  style="width: 100%; border: 0;">
+</iframe>
+
+<details markdown="1">
+<summary>Explore All Analytical Views</summary>
+
 | View                                                | Illuminates                                      |
 | --------------------------------------------------- | ------------------------------------------------ |
 | [Overview](overview.md)                             | Corpus characteristics and linked references     |
@@ -29,7 +59,7 @@ of `se-bibliography` using a sample bibliography.
 | [Keyword Network](explore-keywords-vosviewer.md)    | Conceptual relationships                         |
 | [Keyword Dimensions](explore-keyword-dimensions.md) | Associations across supplied metadata dimensions |
 
-![Bibliography overview](assets/images/references-summary-bar.svg)
+</details>
 
 ## Quick Start
 

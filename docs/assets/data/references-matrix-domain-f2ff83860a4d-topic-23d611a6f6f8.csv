@@ -2,6 +2,6 @@ row,column,records
 domain:applications,topic:composition,1
 domain:applications,topic:reasoning,1
 domain:applications,topic:visualization,2
-domain:foundations,topic:abstraction,1
-domain:foundations,topic:composition,1
+domain:foundations,topic:abstraction,2
+domain:foundations,topic:composition,2
 domain:foundations,topic:reasoning,2

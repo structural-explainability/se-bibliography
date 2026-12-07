@@ -5,7 +5,13 @@ import textwrap
 from xml.etree import ElementTree as ET
 
 
-def bar_chart(path: Path, title: str, counts: dict[str, int]) -> None:
+def bar_chart(
+    path: Path,
+    title: str,
+    counts: dict[str, int],
+    *,
+    colorful: bool = False,
+) -> None:
     """Render a bar chart as an accessible SVG."""
     width = 1000
     rows = [(textwrap.wrap(label, width=62) or [""], n) for label, n in counts.items()]
@@ -46,7 +52,20 @@ def bar_chart(path: Path, title: str, counts: dict[str, int]) -> None:
     label(24, 38, title, 25, "600")
     maximum = max(counts.values(), default=0) or 1
     y = 66
-    for lines, n in rows:
+    palette = (
+        "#447bb0",
+        "#168779",
+        "#8b70c5",
+        "#d18e42",
+        "#bf687e",
+        "#64748b",
+        "#369bc0",
+        "#829b45",
+        "#b87956",
+    )
+
+    for index, (lines, n) in enumerate(rows):
+        color = palette[index % len(palette)] if colorful else "#447bb0"
         for line in lines:
             label(24, y, line)
             y += 19
@@ -70,7 +89,7 @@ def bar_chart(path: Path, title: str, counts: dict[str, int]) -> None:
                 width=str(w),
                 height="12",
                 rx="5",
-                fill="#447bb0",
+                fill=color,
             )
         label(920, y + 4, str(n), 18, "600")
         y += 32

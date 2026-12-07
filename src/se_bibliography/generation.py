@@ -30,6 +30,7 @@ from se_bibliography.renderers.markdown import (
     chart_embed,
     count_table,
     md,
+    network_embed,
     section_references,
     section_table,
 )
@@ -113,9 +114,15 @@ def generate(
         )
         write_counts(data / f"references-{name}.csv", values)
 
-    def bar(name: str, title: str, values: dict[str, int]) -> str:
+    def bar(
+        name: str,
+        title: str,
+        values: dict[str, int],
+        *,
+        colorful: bool = False,
+    ) -> str:
         filename = f"references-{name}-bar.svg"
-        bar_chart(images / filename, title, values)
+        bar_chart(images / filename, title, values, colorful=colorful)
         return f"![{md(title)}](assets/images/{filename})"
 
     def interactive(
@@ -182,6 +189,43 @@ def generate(
         return
     if command == "summary":
         metrics = summarize(records)
+
+        preview = ""
+        graph = cooccurrence(records, "keywords")
+
+        if public_base_url and graph.number_of_edges():
+            filename = "references-summary-keywords-vosviewer.json"
+
+            write_json(
+                data / filename,
+                vosviewer_data(graph),
+            )
+            write_json(
+                data / "references-summary-keywords-vosviewer-provenance.json",
+                {
+                    **provenance,
+                    "field": "keywords",
+                    "prefix": None,
+                    "cross_prefix": None,
+                    "min_occurrence": 1,
+                    "min_cooccurrence": 1,
+                },
+            )
+
+            url = public_base_url.rstrip("/") + "/assets/data/" + filename
+            viewer_url = "https://app.vosviewer.com/?json=" + quote(url, safe="")
+
+            preview = "\n\n".join(
+                [
+                    "## Keyword Relationships",
+                    (
+                        "Nodes represent supplied keyword labels. "
+                        "Links represent co-occurrence within references."
+                    ),
+                    network_embed(viewer_url, "Keyword Relationships"),
+                    f"[Explore in VOSviewer Online]({viewer_url})",
+                ]
+            )
         write_json(
             data / "references-summary.json",
             {"provenance": provenance, "metrics": metrics, "sections": counts},
@@ -197,9 +241,24 @@ def generate(
             "Bibliography Overview",
             "\n\n".join(
                 [
-                    "\n".join(table),
-                    bar("summary", "References by research area", counts),
+                    (
+                        f"**{metrics['records']}** references · "
+                        f"**{metrics['sections']}** research areas · "
+                        f"**{metrics['keyword_labels']}** keyword labels"
+                    ),
+                    bar(
+                        "summary",
+                        "References by research area",
+                        counts,
+                        colorful=True,
+                    ),
+                    *([preview] if preview else []),
+                    "## Explore the Collection",
                     section_table(groups),
+                    '<details markdown="1">\n'
+                    "<summary>Corpus Measures and Completeness</summary>\n\n"
+                    + "\n".join(table)
+                    + "\n\n</details>",
                     section_references(groups),
                 ]
             ),
@@ -214,7 +273,10 @@ def generate(
                     bar("sections", "Research area distribution", counts),
                     interactive("sections-bar", "Research area distribution", counts),
                     interactive(
-                        "sections-pie", "Research area proportions", counts, "pie"
+                        "sections-pie",
+                        "References by Bibliography Section",
+                        counts,
+                        "pie",
                     ),
                     section_table(groups),
                     section_references(groups),
@@ -439,14 +501,18 @@ def generate(
             )
 
             link = ""
+            embed = ""
 
             if public_base_url and graph.number_of_nodes() and graph.number_of_edges():
                 url = public_base_url.rstrip("/") + "/assets/data/" + filename
+                viewer_url = "https://app.vosviewer.com/?json=" + quote(url, safe="")
 
-                link = (
-                    "\n\n[Explore in VOSviewer Online]"
-                    "(https://app.vosviewer.com/?json=" + quote(url, safe="") + ")"
+                embed = network_embed(
+                    viewer_url,
+                    f"{field.capitalize()} Network",
                 )
+
+                link = f"\n\n[Explore in VOSviewer Online]({viewer_url})"
 
             title = f"{field.capitalize()} Network"
 
@@ -469,7 +535,9 @@ def generate(
                 "Eligible isolated nodes remain in the data.\n\n"
                 f"Nodes: **{graph.number_of_nodes()}**. "
                 f"Links: **{graph.number_of_edges()}**.\n\n"
-                f"[Network JSON](assets/data/{filename})" + link,
+                + (embed + "\n\n" if embed else "")
+                + f"[Network JSON](assets/data/{filename})"
+                + link,
             )
     elif command == "export":
         write_json(

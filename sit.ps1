@@ -40,11 +40,11 @@ Invoke-Step {uvx prek install --force}
 Invoke-Step {uvx prek update}
 
 # run git hooks (first pass may correct files)
-Invoke-Step { git add -A }
+Invoke-Step { git add . }
 uvx prek run --all-files
 
 # stage corrections and require a successful second pass
-Invoke-Step { git add -A }
+Invoke-Step { git add . }
 Invoke-Step { uvx prek run --all-files }
 
 # run common chores

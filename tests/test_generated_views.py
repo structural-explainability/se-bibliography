@@ -55,6 +55,12 @@ def test_network():
 def test_build(tmp_path: Path):
     generate(sample(), tmp_path, "build", "https://example.org/bib/")
     overview = (tmp_path / "overview.md").read_text()
+    assert overview.index("references-summary-bar.svg") < overview.index(
+        "| Corpus measure | Value |"
+    )
+    assert '<details markdown="1">' in overview
+    assert "Corpus Measures and Completeness" in overview
+
     assert f"#{anchor('First')}" in overview
     assert "https://example.org/a" in overview
     assert "Total records" in overview

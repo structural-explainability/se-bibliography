@@ -30,10 +30,11 @@ Records without a four-digit publication year: **0**.
 | --- | ---: |
 | 2000 | 1 |
 | 2010 | 1 |
+| 2015 | 1 |
 | 2020 | 1 |
 | 2026 | 1 |
 
 ---
 
 Source: `references-sample.bib`  
-SHA-256: `9ad22a694e3ac6bfbeac043b2470b50e91f318ad9629fafdd4ed710f2f20d5ed`
+SHA-256: `e4c64f7bc98ab4a7cef32ec1dc5a3999843a50968aa885b5bdc8702bfb321d4b`

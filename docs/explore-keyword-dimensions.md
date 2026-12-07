@@ -29,8 +29,8 @@ Associations do not establish semantic equivalence or influence.
 
 | Label | Records |
 | --- | ---: |
+| domain:foundations | 3 |
 | domain:applications | 2 |
-| domain:foundations | 2 |
 
 ## Prefix: method
 
@@ -48,8 +48,8 @@ Associations do not establish semantic equivalence or influence.
 
 | Label | Records |
 | --- | ---: |
+| method:deduction | 3 |
 | method:analogy | 2 |
-| method:deduction | 2 |
 
 ## Prefix: topic
 
@@ -67,10 +67,10 @@ Associations do not establish semantic equivalence or influence.
 
 | Label | Records |
 | --- | ---: |
+| topic:composition | 3 |
 | topic:reasoning | 3 |
-| topic:composition | 2 |
+| topic:abstraction | 2 |
 | topic:visualization | 2 |
-| topic:abstraction | 1 |
 
 ## Cross-prefix associations
 
@@ -223,4 +223,4 @@ Associations do not establish semantic equivalence or influence.
 ---
 
 Source: `references-sample.bib`  
-SHA-256: `9ad22a694e3ac6bfbeac043b2470b50e91f318ad9629fafdd4ed710f2f20d5ed`
+SHA-256: `e4c64f7bc98ab4a7cef32ec1dc5a3999843a50968aa885b5bdc8702bfb321d4b`

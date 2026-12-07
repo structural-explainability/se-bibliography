@@ -69,6 +69,24 @@ def count_table(counts: dict[str, int]) -> str:
     )
 
 
+def network_embed(url: str, title: str) -> str:
+    """Embed an interactive VOSviewer network."""
+    src = escape(url + "&simple_ui=true", quote=True)
+
+    return "\n".join(
+        [
+            "<iframe",
+            f'  src="{src}"',
+            f'  title="{escape(title, quote=True)}"',
+            '  height="600"',
+            '  loading="lazy"',
+            "  allowfullscreen",
+            '  style="width: 100%; border: 0;"',
+            "></iframe>",
+        ]
+    )
+
+
 def chart_embed(filename: str, title: str, height: int) -> str:
     """Embed a chart on a root-level page using directory-style site URLs."""
     src = f"../assets/html/{filename}"

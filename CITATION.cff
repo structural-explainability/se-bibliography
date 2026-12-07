@@ -11,8 +11,8 @@ message: "If you use this project, please cite it using the information in CITAT
 type: software
 
 title: "se-bibliography"
-version: "0.2.0"
-date-released: "2026-12-05"
+version: "0.3.0"
+date-released: "2026-12-06"
 
 authors:
   - family-names: Case

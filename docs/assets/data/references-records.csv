@@ -1,5 +1,6 @@
 key,kind,title,year,authors,keywords,section,url,doi,annotation,editors
 sample2000,article,Example Foundations,2000,"[""Smith, Alex""]","[""topic:abstraction"", ""topic:reasoning"", ""domain:foundations"", ""method:deduction""]",Foundations,,,,[]
 sample2010,article,Example Reasoning Methods,2010,"[""Smith, Alex"", ""Jones, Morgan""]","[""topic:reasoning"", ""topic:composition"", ""domain:foundations"", ""method:analogy""]",Foundations,,,,[]
+sample2015,article,Example Structural Foundations,2015,"[""Jones, Morgan"", ""Lee, Taylor""]","[""topic:abstraction"", ""topic:composition"", ""domain:foundations"", ""method:deduction""]",Foundations,,,,[]
 sample2020,article,Example Applications,2020,"[""Jones, Morgan"", ""Lee, Taylor""]","[""topic:composition"", ""topic:visualization"", ""domain:applications"", ""method:deduction""]",Applications,,,,[]
 sample2026,article,Example Knowledge Exploration,2026,"[""Lee, Taylor""]","[""topic:visualization"", ""topic:reasoning"", ""domain:applications"", ""method:analogy""]",Applications,,,,[]

@@ -21,16 +21,16 @@ Keyword co-occurrence does not establish semantic equivalence.
 
 | Label | Records |
 | --- | ---: |
+| domain:foundations | 3 |
+| method:deduction | 3 |
+| topic:composition | 3 |
 | topic:reasoning | 3 |
 | domain:applications | 2 |
-| domain:foundations | 2 |
 | method:analogy | 2 |
-| method:deduction | 2 |
-| topic:composition | 2 |
+| topic:abstraction | 2 |
 | topic:visualization | 2 |
-| topic:abstraction | 1 |
 
 ---
 
 Source: `references-sample.bib`  
-SHA-256: `9ad22a694e3ac6bfbeac043b2470b50e91f318ad9629fafdd4ed710f2f20d5ed`
+SHA-256: `e4c64f7bc98ab4a7cef32ec1dc5a3999843a50968aa885b5bdc8702bfb321d4b`
