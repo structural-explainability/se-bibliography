@@ -4,11 +4,14 @@ import argparse
 import json
 import os
 from pathlib import Path
+import subprocess
 import sys
 
 from se_bibliography.generation import COMMANDS, generate
+from se_bibliography.models import Corpus
 from se_bibliography.readers.bibtex import read_bibtex
 from se_bibliography.validation.bibliography import validate
+from se_bibliography.validation.links import link_errors, markdown_files
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -17,7 +20,7 @@ def main(argv: list[str] | None = None) -> int:
         prog="se-bibliography",
         description="Explore bibliographic structure without changing the source corpus.",
     )
-    parser.add_argument("command", choices=("validate", *COMMANDS, "build"))
+    parser.add_argument("command", choices=("validate", *COMMANDS, "build", "check"))
     parser.add_argument("--input", type=Path, default=Path("references-curated.bib"))
     parser.add_argument("--output-dir", type=Path, default=Path("docs"))
     parser.add_argument(
@@ -71,6 +74,12 @@ def main(argv: list[str] | None = None) -> int:
         help="Minimum records per network edge.",
     )
 
+    parser.add_argument(
+        "--skip-site",
+        action="store_true",
+        help="With check, skip the documentation site build.",
+    )
+
     parser.add_argument("--commit", default=os.getenv("GITHUB_SHA", ""))
     args = parser.parse_args(argv)
     if args.top < 1:
@@ -78,6 +87,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.min_occurrence < 1 or args.min_cooccurrence < 1:
         parser.error("Network thresholds must be positive")
+
+    if args.skip_site and args.command != "check":
+        parser.error("--skip-site requires check")
 
     if args.by_prefix and args.command != "keywords":
         parser.error("--by-prefix requires keywords")
@@ -106,6 +118,8 @@ def main(argv: list[str] | None = None) -> int:
         if errors:
             print("\n".join(errors), file=sys.stderr)
             return 1
+        if args.command == "check":
+            return run_check(corpus, args)
         if args.command == "validate":
             print(
                 json.dumps(
@@ -138,6 +152,51 @@ def main(argv: list[str] | None = None) -> int:
     except (OSError, ValueError) as exc:
         print(f"se-bibliography: {exc}", file=sys.stderr)
         return 1
+
+
+def run_check(corpus: Corpus, args: argparse.Namespace) -> int:
+    """Validate, build, check relative links and build the site before a push.
+
+    WHY: Find the problems CI would find, locally and in seconds.
+    """
+    print(f"1/4 validate: {len(corpus.records)} records passed structural checks")
+
+    generate(corpus, args.output_dir, "build", args.public_base_url, args.top)
+    print(f"2/4 build: generated views in {args.output_dir}")
+
+    files = markdown_files(args.output_dir, Path.cwd())
+    errors = link_errors(files)
+    if errors:
+        print("\n".join(errors), file=sys.stderr)
+        print(f"3/4 links: {len(errors)} missing relative targets", file=sys.stderr)
+        return 1
+    print(f"3/4 links: relative links resolve in {len(files)} Markdown files")
+
+    if args.skip_site:
+        print("4/4 site: skipped (--skip-site)")
+    elif not Path("zensical.toml").is_file():
+        print("4/4 site: skipped (no zensical.toml)")
+    else:
+        # WHY: The site builder belongs to the repository environment,
+        #      not to this tool, so run it through the repository's uv project.
+        sys.stdout.flush()  # WHY: Keep step output in order with the subprocess.
+        try:
+            result = subprocess.run(
+                ["uv", "run", "python", "-m", "zensical", "build"],
+                check=False,
+            )
+        except FileNotFoundError:
+            print(
+                "4/4 site: uv not found; install uv or use --skip-site", file=sys.stderr
+            )
+            return 1
+        if result.returncode != 0:
+            print("4/4 site: documentation build failed", file=sys.stderr)
+            return 1
+        print("4/4 site: documentation build passed")
+
+    print("Check passed. Review changes, then commit and push.")
+    return 0
 
 
 if __name__ == "__main__":

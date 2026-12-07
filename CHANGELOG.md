@@ -13,6 +13,24 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
+## [0.6.0] - 2026-12-07
+
+### Added
+
+- `check` command for a local pre-push check: validate, build,
+  verify relative links and embedded chart paths in the source tree,
+  and build the documentation site when `zensical.toml` is present.
+- `--skip-site` option to run `check` without the site build.
+- Release procedure runs `check` before committing.
+- Regression tests for relative link checking and the `check` command.
+
+### Compatibility
+
+- No changes to existing commands or generated outputs.
+- External URLs are not requested; CI link checks still cover them.
+
+---
+
 ## [0.5.0] - 2026-12-07
 
 ### Changed
@@ -303,12 +321,17 @@ uv run python -m zensical build
 Test generation of docs/ pages.
 
 ```shell
-# generate example page for docs/
-uv run se-bibliography build --input examples/references-sample.bib --output-dir docs --public-base-url https://structural-explainability.github.io/se-bibliography/
-
-./sit.ps1
+# generate example pages for docs/ and check them before pushing
+uv run se-bibliography check --input examples/references-sample.bib --public-base-url https://structural-explainability.github.io/se-bibliography/
 
 npx markdownlint-cli2 --fix
+```
+
+No further edits.
+Run `./sit.ps1` last so it stages every change, including release metadata.
+
+```pwsh
+./sit.ps1
 ```
 
 Final prep.
@@ -346,7 +369,8 @@ And delete the associated GitHub Release if available.
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/se-bibliography/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/structural-explainability/se-bibliography/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/structural-explainability/se-bibliography/releases/tag/v0.6.0
 [0.5.0]: https://github.com/structural-explainability/se-bibliography/releases/tag/v0.5.0
 [0.4.0]: https://github.com/structural-explainability/se-bibliography/releases/tag/v0.4.0
 [0.3.0]: https://github.com/structural-explainability/se-bibliography/releases/tag/v0.3.0

@@ -117,11 +117,32 @@ uvx se-bibliography networks
 uvx se-bibliography coverage
 uvx se-bibliography export
 uvx se-bibliography build
+uvx se-bibliography check
 ```
 
 Each command can be executed locally or through a GitHub Actions workflow.
 
 The `build` command generates configured analytical views.
+
+## Check Before Pushing
+
+The `check` command finds locally, in seconds, the problems
+that CI would otherwise find after a push.
+
+```shell
+uvx se-bibliography check --public-base-url https://<org>.github.io/<repo>/
+```
+
+It runs four steps and stops at the first failure:
+
+1. Validate the bibliography.
+2. Build all analytical views into `docs/`.
+3. Check that every relative link and embedded chart path
+   resolves in the source tree, as repository link checkers read it.
+4. Build the documentation site with `uv run python -m zensical build`
+   when `zensical.toml` is present (skip with `--skip-site`).
+
+External URLs are not requested, so the check works offline.
 
 ## Multidimensional Exploration
 
