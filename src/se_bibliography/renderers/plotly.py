@@ -40,8 +40,19 @@ def chart(
     if kind == "bar":
         fig.update_yaxes(automargin=True)
     path.parent.mkdir(parents=True, exist_ok=True)
-    fig.write_html(
-        str(path), full_html=True, include_plotlyjs="cdn", config={"responsive": True}
+
+    # REQ: encoding = "utf-8"
+    # REQ: newline = "\n"
+    path.write_text(
+        fig.to_html(
+            div_id=path.stem,
+            full_html=True,
+            include_plotlyjs="cdn",
+            config={"responsive": True},
+        )
+        + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
 
 
@@ -86,11 +97,18 @@ def heatmap(
 
     path.parent.mkdir(parents=True, exist_ok=True)
 
-    fig.write_html(
-        str(path),
-        full_html=True,
-        include_plotlyjs="cdn",
-        config={"responsive": True},
+    # REQ: encoding = "utf-8"
+    # REQ: newline = "\n"
+    path.write_text(
+        fig.to_html(
+            div_id=path.stem,
+            full_html=True,
+            include_plotlyjs="cdn",
+            config={"responsive": True},
+        )
+        + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
 
     return height
@@ -178,7 +196,18 @@ def network_chart(path: Path, graph: nx.Graph, title: str) -> int:
         yaxis={"visible": False},
     )
     path.parent.mkdir(parents=True, exist_ok=True)
-    fig.write_html(
-        str(path), full_html=True, include_plotlyjs="cdn", config={"responsive": True}
+
+    # REQ: encoding = "utf-8"
+    # REQ: newline = "\n"
+    path.write_text(
+        fig.to_html(
+            div_id=path.stem,
+            full_html=True,
+            include_plotlyjs="cdn",
+            config={"responsive": True},
+        )
+        + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
     return height

@@ -54,6 +54,14 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 - Records keep the BibTeX `eprint` field; record exports gain an `eprint`
   column.
 
+### Fixed
+
+- Generated files are written with LF line endings and one final newline
+  on every platform (Windows wrote CRLF; CSV files used CRLF everywhere),
+  so pre-commit hooks no longer rewrite them and stop commits.
+- Interactive charts use a fixed element id from the file name, so
+  rebuilding an unchanged bibliography gives byte-identical files.
+
 ---
 
 ## [0.6.0] - 2026-12-07

@@ -94,4 +94,7 @@ def bar_chart(
         label(920, y + 4, str(n), 18, "600")
         y += 32
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(ET.tostring(root, encoding="utf-8", xml_declaration=True))
+
+    # REQ: encoding = "utf-8"
+    # REQ: end with one newline (bytes are written as is)
+    path.write_bytes(ET.tostring(root, encoding="utf-8", xml_declaration=True) + b"\n")

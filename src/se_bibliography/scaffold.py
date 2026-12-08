@@ -53,5 +53,7 @@ def init(folder: Path) -> list[Path]:
         raise ValueError(f"already exists, nothing written: {names}")
     folder.mkdir(parents=True, exist_ok=True)
     for path in targets:
+        # REQ: encoding = "utf-8"
+        # REQ: newline = "\n"
         path.write_text(FILES[path.name], encoding="utf-8", newline="\n")
     return targets

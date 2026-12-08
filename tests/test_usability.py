@@ -103,6 +103,17 @@ def test_build_removes_stale_generated_files(repo: Path) -> None:
     assert (out / "overview.md") in generated_files(out)
 
 
+def test_generated_text_is_lf_with_final_newline(repo: Path) -> None:
+    """Every generated file is LF-only and ends with one newline, on any OS."""
+    assert cli.main(["build", "--offline"]) == 0
+    files = [p for p in Path("docs").rglob("*") if p.is_file()]
+    assert files
+    for path in files:
+        data = path.read_bytes()
+        assert b"\r\n" not in data, path
+        assert data.endswith(b"\n") and not data.endswith(b"\n\n"), path
+
+
 def test_offline_networks_are_local(repo: Path) -> None:
     url = "https://example.org/site/"
     assert cli.main(["build", "--offline", "--public-base-url", url]) == 0

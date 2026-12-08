@@ -158,10 +158,13 @@ def generate(
             ):
                 legacy.unlink()
 
+        # REQ: encoding = "utf-8"
+        # REQ: newline = "\n"
         target.write_text(
             f"{GENERATED_MARKER}\n\n# {md(title)}\n\n{body}\n\n---\n\nSource: `{md(corpus.source)}`  \nSHA-256: `{corpus.sha256}`\n"
             + (f"\nSource commit: `{md(corpus.commit)}`\n" if corpus.commit else ""),
             encoding="utf-8",
+            newline="\n",
         )
 
     def export_counts(name: str, values: dict[str, int]) -> None:
@@ -772,6 +775,9 @@ def generate(
         import csv
 
         data.mkdir(parents=True, exist_ok=True)
+
+        # REQ: encoding = "utf-8"
+        # REQ: newline = ""
         with (data / "references-records.csv").open(
             "w", encoding="utf-8", newline=""
         ) as f:
@@ -789,7 +795,8 @@ def generate(
                 "editors",
                 "eprint",
             ]
-            writer = csv.DictWriter(f, fieldnames=fields)
+            # REQ: lineterminator = "\n"
+            writer = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
             writer.writeheader()
             for record in records:
                 row = asdict(record)
