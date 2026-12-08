@@ -6,7 +6,12 @@ import re
 
 from se_bibliography.models import Corpus, Record
 
-_HEADER = re.compile(r"^%\s*={5,}\s*\n%\s*([^\n]+?)\s*\n%\s*={5,}\s*$", re.MULTILINE)
+# WHY: an optional "=== " before and " ===" after the title, as used by
+# the comment-section-outline VS Code extension, is not part of the name.
+_HEADER = re.compile(
+    r"^%\s*={5,}\s*\n%\s*(?:===\s+)?([^\n]+?)(?:\s+===)?\s*\n%\s*={5,}\s*$",
+    re.MULTILINE,
+)
 _ENTRY = re.compile(
     r"^\s*@([a-z]+)\s*[({]\s*([^,\s{}()]+)\s*,", re.IGNORECASE | re.MULTILINE
 )
@@ -26,6 +31,15 @@ def comment_sections(text: str) -> dict[str, str]:
             if match[1].lower() not in {"string", "comment", "preamble"}:
                 result[match[2].casefold()] = header[1].strip()
     return result
+
+
+def entry_lines(text: str) -> dict[str, int]:
+    """Line number (from 1) where each entry starts, by casefolded key."""
+    return {
+        match[2].casefold(): text.count("\n", 0, match.start(1)) + 1
+        for match in _ENTRY.finditer(text)
+        if match[1].lower() not in {"string", "comment", "preamble"}
+    }
 
 
 def read_bibtex(path: Path, commit: str = "") -> Corpus:
@@ -73,6 +87,7 @@ def read_bibtex(path: Path, commit: str = "") -> Corpus:
                 url=fields.get("url", "").strip(),
                 doi=fields.get("doi", "").strip(),
                 annotation=plain(fields.get("annote", "")),
+                eprint=fields.get("eprint", "").strip(),
                 editors=tuple(
                     dict.fromkeys(
                         plain(str(person)) for person in entry.persons.get("editor", [])
@@ -80,4 +95,11 @@ def read_bibtex(path: Path, commit: str = "") -> Corpus:
                 ),
             )
         )
-    return Corpus(tuple(records), path.name, hashlib.sha256(raw).hexdigest(), commit)
+    return Corpus(
+        tuple(records),
+        path.name,
+        hashlib.sha256(raw).hexdigest(),
+        commit,
+        path=path.as_posix(),
+        lines=entry_lines(text),
+    )

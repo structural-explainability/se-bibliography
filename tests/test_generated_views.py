@@ -40,6 +40,9 @@ def test_sections():
     assert comment_sections(
         "% ========\n% First\n% ========\n@article{a, title={A}}\n% ========\n% Second\n% ========\n@book{b, title={B}}"
     ) == {"a": "First", "b": "Second"}
+    assert comment_sections(
+        "% ========\n% === First ===\n% ========\n@article{a, title={A}}\n% ========\n% === Second\n% ========\n@book{b, title={B}}"
+    ) == {"a": "First", "b": "Second"}
 
 
 def test_timeline():

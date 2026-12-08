@@ -74,13 +74,16 @@ def test_check_passes_and_fails(
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(cli, "read_bibtex", lambda path, commit: corpus())
 
-    assert cli.main(["check", "--output-dir", "docs"]) == 0
+    assert cli.main(["check", "--input", "x.bib", "--output-dir", "docs"]) == 0
     out = capsys.readouterr().out
     assert "3/4 links" in out
     assert "4/4 site: skipped (no zensical.toml)" in out
 
     (tmp_path / "README.md").write_text("[gone](docs/gone.md)\n", encoding="utf-8")
-    assert cli.main(["check", "--output-dir", "docs", "--skip-site"]) == 1
+    assert (
+        cli.main(["check", "--input", "x.bib", "--output-dir", "docs", "--skip-site"])
+        == 1
+    )
     assert "missing docs/gone.md" in capsys.readouterr().err
 
 
@@ -98,11 +101,11 @@ def test_check_runs_site_build(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) 
         return Result()
 
     monkeypatch.setattr(cli.subprocess, "run", fake_run)
-    assert cli.main(["check", "--output-dir", "docs"]) == 0
+    assert cli.main(["check", "--input", "x.bib", "--output-dir", "docs"]) == 0
     assert calls == [["uv", "run", "python", "-m", "zensical", "build"]]
 
     Result.returncode = 1
-    assert cli.main(["check", "--output-dir", "docs"]) == 1
+    assert cli.main(["check", "--input", "x.bib", "--output-dir", "docs"]) == 1
 
 
 def test_skip_site_requires_check() -> None:

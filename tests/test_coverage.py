@@ -132,7 +132,21 @@ def test_cli_each_prefix(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Non
 
     monkeypatch.setattr(cli, "read_bibtex", lambda path, commit: corpus())
 
-    assert cli.main(["networks", "--each-prefix", "--output-dir", str(tmp_path)]) == 0
+    assert (
+        cli.main(
+            [
+                "networks",
+                "--each-prefix",
+                "--input",
+                "x.bib",
+                "--output-dir",
+                str(tmp_path),
+            ]
+        )
+        == 0
+    )
     assert (tmp_path / "explore-keyword-networks" / "index.md").is_file()
-    assert cli.main(["coverage", "--output-dir", str(tmp_path)]) == 0
+    assert (
+        cli.main(["coverage", "--input", "x.bib", "--output-dir", str(tmp_path)]) == 0
+    )
     assert (tmp_path / "explore-coverage" / "index.md").is_file()

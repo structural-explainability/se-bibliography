@@ -40,7 +40,7 @@ from se_bibliography.renderers.markdown import (
     section_references,
     section_table,
 )
-from se_bibliography.renderers.plotly import chart, heatmap
+from se_bibliography.renderers.plotly import chart, heatmap, network_chart
 from se_bibliography.renderers.svg import bar_chart
 
 COMMANDS = (
@@ -99,8 +99,14 @@ def generate(
     min_occurrence: int = 1,
     min_cooccurrence: int = 1,
     each_prefix: bool = False,
+    offline: bool = False,
 ) -> None:
-    """Generate various views and exports from a read-only corpus."""
+    """Generate various views and exports from a read-only corpus.
+
+    With ``offline``, network views are local HTML files instead of
+    embedded VOSviewer Online pages; VOSviewer links are still given
+    when a public base URL is known.
+    """
     if top < 1 or min_occurrence < 1 or min_cooccurrence < 1:
         raise ValueError("Chart and network limits must be positive")
 
@@ -236,8 +242,16 @@ def generate(
 
     if command == "build":
         for name in COMMANDS:
-            generate(corpus, out, name, public_base_url, top)
-        generate(corpus, out, "networks", public_base_url, top, each_prefix=True)
+            generate(corpus, out, name, public_base_url, top, offline=offline)
+        generate(
+            corpus,
+            out,
+            "networks",
+            public_base_url,
+            top,
+            each_prefix=True,
+            offline=offline,
+        )
         return
     if command == "summary":
         metrics = summarize(records)
@@ -245,7 +259,7 @@ def generate(
         preview = ""
         graph = cooccurrence(records, "keywords")
 
-        if public_base_url and graph.number_of_edges():
+        if (public_base_url or offline) and graph.number_of_edges():
             filename = "references-summary-keywords-vosviewer.json"
 
             write_json(
@@ -266,6 +280,12 @@ def generate(
 
             url = public_base_url.rstrip("/") + "/assets/data/" + filename
             viewer_url = "https://app.vosviewer.com/?json=" + quote(url, safe="")
+            if offline:
+                local = "references-summary-keywords-network.html"
+                height = network_chart(html / local, graph, "Keyword Relationships")
+                view = chart_embed(local, "Keyword Relationships", height, "")
+            else:
+                view = network_embed(viewer_url, "Keyword Relationships")
 
             preview = "\n\n".join(
                 [
@@ -274,8 +294,12 @@ def generate(
                         "Nodes represent supplied keyword labels. "
                         "Links represent co-occurrence within references."
                     ),
-                    network_embed(viewer_url, "Keyword Relationships"),
-                    f"[Explore in VOSviewer Online]({viewer_url})",
+                    view,
+                    *(
+                        [f"[Explore in VOSviewer Online]({viewer_url})"]
+                        if public_base_url
+                        else []
+                    ),
                 ]
             )
         write_json(
@@ -607,16 +631,20 @@ def generate(
             link = ""
             embed = ""
 
-            if public_base_url and graph.number_of_nodes() and graph.number_of_edges():
-                url = public_base_url.rstrip("/") + "/assets/data/" + filename
-                viewer_url = "https://app.vosviewer.com/?json=" + quote(url, safe="")
-
-                embed = network_embed(
-                    viewer_url,
-                    f"{field.capitalize()} Network",
-                )
-
-                link = f"\n\n[Explore in VOSviewer Online]({viewer_url})"
+            if graph.number_of_nodes() and graph.number_of_edges():
+                view_title = f"{field.capitalize()} Network"
+                if public_base_url:
+                    url = public_base_url.rstrip("/") + "/assets/data/" + filename
+                    viewer_url = "https://app.vosviewer.com/?json=" + quote(
+                        url, safe=""
+                    )
+                    link = f"\n\n[Explore in VOSviewer Online]({viewer_url})"
+                if public_base_url and not offline:
+                    embed = network_embed(viewer_url, view_title)
+                else:
+                    # WHY: A local view needs no external service or public URL.
+                    height = network_chart(html / f"{stem}.html", graph, view_title)
+                    embed = chart_embed(f"{stem}.html", view_title, height)
 
             title = f"{field.capitalize()} Network"
 
@@ -759,6 +787,7 @@ def generate(
                 "doi",
                 "annotation",
                 "editors",
+                "eprint",
             ]
             writer = csv.DictWriter(f, fieldnames=fields)
             writer.writeheader()

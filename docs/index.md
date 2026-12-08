@@ -67,12 +67,18 @@ Links represent co-occurrence within references.
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
-From a repository containing a `references-curated.bib` file,
-run:
+From a repository root:
 
 ```shell
-uvx se-bibliography build
+uvx se-bibliography init    # starter files in bibliography/ (skip if you have a .bib)
+uvx se-bibliography         # dry run: what it found and where views go
+uvx se-bibliography build   # generate the views
 ```
+
+Without `--input`, the bibliography is found in this order:
+`bibliography/references-curated.bib`, the only `.bib` in
+`bibliography/`, `references-curated.bib`, then `references.bib`.
+Views go under `docs/en/` if it exists, otherwise `docs/`.
 
 To specify an alternative bibliography and output directory:
 
@@ -98,6 +104,8 @@ Each analytical capability can be executed independently.
 | `export`     | Generate reusable datasets                           |
 | `build`      | Generate all analytical views                        |
 | `dimensions` | Explore keyword dimensions and relationship matrices |
+| `check`      | Validate, build, check links and build the site      |
+| `init`       | Write starter files for a new bibliography           |
 
 For available options:
 

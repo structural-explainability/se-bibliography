@@ -129,13 +129,14 @@ docs = [
 # WHY: Version is derived from git tags at build time.
 version.source = "vcs"
 # Used when no git tags are present. Keep in sync with CITATION.cff.
-version.fallback-version = "0.6.0"
+version.fallback-version = "0.7.0"
 # WHY: Allow hatch-vcs to find the Git root from isolated build contexts.
 version.search_parent_directories = true
 version.tag-pattern = "^(?:v)?(?P<version>\\d+\\.\\d+\\.\\d+)$"
 
 # WHY: Writes computed version into src/*/_version.py at build time.
 build.hooks.vcs.version-file = "src/se_bibliography/_version.py"
+# WHY: The package folder includes defaults.toml (input search order).
 build.targets.wheel.packages = ["src/se_bibliography"]
 build.targets.sdist.include = [
   "src/se_bibliography",

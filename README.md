@@ -16,6 +16,17 @@
 
 Helps visualize a bibliography to support research and discovery.
 
+## Quick Start
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then,
+from a repository root:
+
+```shell
+uvx se-bibliography init    # starter files in bibliography/ (skip if you have a .bib)
+uvx se-bibliography         # dry run: what it found and where views go
+uvx se-bibliography build   # generate the views
+```
+
 ## Overview
 
 Bibliographies are collections of references.
@@ -105,6 +116,28 @@ The toolkit requires Python 3.15 or later.
 The command interface supports independently
 executable analytical and generation capabilities.
 
+Run it from a repository root without a command for a dry run:
+it shows the bibliography it found, where views would go, records per
+section and the available commands, and writes nothing.
+
+```shell
+uvx se-bibliography
+```
+
+Without `--input`, the first match in the packaged
+[defaults.toml](src/se_bibliography/defaults.toml) is used:
+
+1. `bibliography/references-curated.bib`
+2. the only `.bib` file in `bibliography/`
+3. `references-curated.bib`
+4. `references.bib`
+
+Without `--output-dir`, views go to the docs root: `docs/en/` if it
+exists, otherwise `docs/`. Inputs under `bibliography/` get a
+`bibliography/` folder there (for example `docs/en/bibliography/`);
+root inputs use the docs root itself. `--input` and `--output-dir`
+override both.
+
 ```shell
 uvx se-bibliography validate
 uvx se-bibliography summary
@@ -118,11 +151,52 @@ uvx se-bibliography coverage
 uvx se-bibliography export
 uvx se-bibliography build
 uvx se-bibliography check
+uvx se-bibliography init
 ```
 
 Each command can be executed locally or through a GitHub Actions workflow.
 
-The `build` command generates configured analytical views.
+The `build` command generates configured analytical views. It first
+removes the pages and assets earlier builds generated (pages that start
+with the generated marker; assets named `references-*`, `keywords-*` or
+`authors-*`), so views of a removed section or keyword do not linger.
+Files you wrote yourself are never touched.
+
+The `init` command writes `bibliography/references-curated.bib` (one
+section and one example record) and `bibliography/references-keywords.md`.
+It never overwrites an existing file.
+
+Useful options:
+
+| Option          | Effect                                                          |
+| --------------- | --------------------------------------------------------------- |
+| `--offline`     | Local network views instead of embedded VOSviewer Online        |
+| `--watch`       | Rebuild whenever the `.bib` or keyword file changes             |
+| `--strict`      | Exit 3 when there are warnings but no errors                    |
+| `--json`        | With no command (dry run), print the result as JSON             |
+| `--version`     | Print the installed version                                     |
+
+Network views without `--public-base-url`, or with `--offline`, are
+local interactive charts; with a public base URL, a VOSviewer Online
+link is still given.
+
+## Validation
+
+Every command validates first. Messages name the file and line,
+so editors can open them with a click:
+
+```text
+bibliography/references-curated.bib:212: warning: smith2020x: keyword not in references-keywords.md: topic:typo
+validate: 0 errors, 1 warning
+```
+
+- **Errors:** duplicate citation key, missing title.
+- **Warnings:** a keyword missing from `references-keywords.md` (checked
+  when that file sits next to the `.bib` file; keywords are read from
+  backticks), and records sharing a DOI, an arXiv identifier or a title
+  (compared without case, spacing or punctuation).
+
+Exit codes: 0 ok, 1 errors, 2 usage, 3 warnings with `--strict`.
 
 ## Check Before Pushing
 
@@ -136,7 +210,7 @@ uvx se-bibliography check --public-base-url https://<org>.github.io/<repo>/
 It runs four steps and stops at the first failure:
 
 1. Validate the bibliography.
-2. Build all analytical views into `docs/`.
+2. Build all analytical views into the output folder, removing stale ones.
 3. Check that every relative link and embedded chart path
    resolves in the source tree, as repository link checkers read it.
 4. Build the documentation site with `uv run python -m zensical build`

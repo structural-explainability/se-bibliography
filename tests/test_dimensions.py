@@ -249,7 +249,19 @@ def test_cli_prefix_options(
         lambda path, commit: example(),
     )
 
-    assert cli.main(["keywords", "--by-prefix", "--output-dir", str(tmp_path)]) == 0
+    assert (
+        cli.main(
+            [
+                "keywords",
+                "--by-prefix",
+                "--input",
+                "x.bib",
+                "--output-dir",
+                str(tmp_path),
+            ]
+        )
+        == 0
+    )
 
     assert (tmp_path / "explore-keyword-dimensions" / "index.md").is_file()
 
@@ -262,6 +274,8 @@ def test_cli_prefix_options(
                 "topic",
                 "--min-cooccurrence",
                 "2",
+                "--input",
+                "x.bib",
                 "--output-dir",
                 str(tmp_path),
             ]
@@ -282,6 +296,8 @@ def test_cli_prefix_options(
                 "keywords",
                 "--prefix",
                 "absent",
+                "--input",
+                "x.bib",
                 "--output-dir",
                 str(tmp_path),
             ]

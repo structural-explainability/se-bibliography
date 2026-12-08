@@ -1,0 +1,36 @@
+# ============================================================
+# === Default Input Search ===
+# ============================================================
+# Used when --input is not given. Checked in order, relative to the
+# folder the command runs in; the first entry that matches wins.
+#
+# input:      a path, or a glob that counts only when exactly one
+#             file matches (several matches are reported, never guessed).
+# subfolder:  folder under the docs root for generated views
+#             ("" puts them in the docs root itself).
+
+[[search]]
+input = "bibliography/references-curated.bib"
+subfolder = "bibliography"
+
+[[search]]
+input = "bibliography/*.bib"
+subfolder = "bibliography"
+
+[[search]]
+input = "references-curated.bib"
+subfolder = ""
+
+[[search]]
+input = "references.bib"
+subfolder = ""
+
+
+# ============================================================
+# === Default Docs Root ===
+# ============================================================
+# Used when --output-dir is not given. The first folder that exists
+# is the docs root; when none exists, the last one is used.
+
+[output]
+docs = ["docs/en", "docs"]

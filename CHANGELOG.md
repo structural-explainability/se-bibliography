@@ -13,6 +13,49 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
+## [0.7.0] - 2026-12-08
+
+### Added
+
+- strip any optional `===` before and any `===` after a section header
+  in .bib files to work with `comment-section-outline` VS Code extension.
+- Without `--input`, find the bibliography from the search order in the
+  packaged `defaults.toml`: `bibliography/references-curated.bib`, the only
+  `.bib` in `bibliography/`, `references-curated.bib`, then `references.bib`.
+  Several matches are reported, never guessed.
+- Without `--output-dir`, views go to the docs root (`docs/en/` if it
+  exists, otherwise `docs/`, also from `defaults.toml`), in a
+  `bibliography/` folder for inputs under `bibliography/`.
+- Run without a command for a dry run: input found, output folder, records
+  per section and the available commands. Nothing is written.
+  `--json` prints the same as JSON.
+- `init` writes starter files to `bibliography/`: a curated `.bib` with one
+  section and one example record, and `references-keywords.md`. It never
+  overwrites.
+- Validation messages give `path:line: level: key: message` and end with a
+  summary line (`validate: 0 errors, 2 warnings`).
+- Warnings for keywords missing from `references-keywords.md` (when it sits
+  next to the `.bib` file) and for records sharing a DOI, an arXiv
+  identifier or a normalized title. `--strict` exits 3 on warnings.
+- `--watch` rebuilds when the `.bib` or keyword file changes.
+- `--offline` writes local interactive network views instead of embedding
+  VOSviewer Online. Network pages without `--public-base-url` now get a
+  local view too.
+- `--version`, and a help epilog with the search order, docs roots and
+  exit codes.
+- README Quick Start at the top.
+
+### Changed
+
+- `build` and `check` first remove the files earlier builds generated
+  (pages with the generated marker; `references-*`, `keywords-*` and
+  `authors-*` assets), so views of removed sections or keywords no longer
+  linger. Files without those marks are never touched.
+- Records keep the BibTeX `eprint` field; record exports gain an `eprint`
+  column.
+
+---
+
 ## [0.6.0] - 2026-12-07
 
 ### Added
@@ -369,7 +412,8 @@ And delete the associated GitHub Release if available.
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/se-bibliography/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/structural-explainability/se-bibliography/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/structural-explainability/se-bibliography/releases/tag/v0.7.0
 [0.6.0]: https://github.com/structural-explainability/se-bibliography/releases/tag/v0.6.0
 [0.5.0]: https://github.com/structural-explainability/se-bibliography/releases/tag/v0.5.0
 [0.4.0]: https://github.com/structural-explainability/se-bibliography/releases/tag/v0.4.0

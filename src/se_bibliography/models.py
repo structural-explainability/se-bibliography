@@ -1,6 +1,6 @@
 """Domain-independent bibliographic observations."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass(frozen=True)
@@ -18,6 +18,7 @@ class Record:
     doi: str = ""
     annotation: str = ""
     editors: tuple[str, ...] = ()
+    eprint: str = ""
 
 
 @dataclass(frozen=True)
@@ -28,3 +29,6 @@ class Corpus:
     source: str
     sha256: str
     commit: str = ""
+    # WHY: Where each record starts, for clickable path:line messages.
+    path: str = ""
+    lines: dict[str, int] = field(default_factory=dict, compare=False)
