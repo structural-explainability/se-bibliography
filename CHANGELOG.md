@@ -330,7 +330,7 @@ uv self update
 
 uvx cffconvert --validate
 
-uvx gha-tools@latest autoupdate --pin=all --write .github/workflows
+uvx gha-tools@latest autoupdate --version-strategy=specific --pin=all --write .github/workflows
 uvx zizmor@latest .github/ --fix
 # 1 informational or suppressed are still okay
 ```

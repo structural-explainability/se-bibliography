@@ -64,7 +64,7 @@ jobs:
       # ============================================================
 
       - name: A1) Checkout repository code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
         # WHY: Syft must inspect the checked-out repository and its
@@ -74,7 +74,7 @@ jobs:
       # === B) BUILD: Generate machine-readable SBOM artifacts ===
       # ============================================================
       - name: B1) Generate SPDX JSON SBOM
-        uses: step-security/sbom-action@eb16f44c4d6e93eb081c681c2be26df28c3ad79a # v0
+        uses: step-security/sbom-action@eb16f44c4d6e93eb081c681c2be26df28c3ad79a # v0.24.3
         with:
           path: .
           format: spdx-json
@@ -87,7 +87,7 @@ jobs:
         # inventory to GitHub's Dependency Graph.
 
       - name: B2) Generate CycloneDX JSON SBOM
-        uses: step-security/sbom-action@eb16f44c4d6e93eb081c681c2be26df28c3ad79a # v0
+        uses: step-security/sbom-action@eb16f44c4d6e93eb081c681c2be26df28c3ad79a # v0.24.3
         with:
           path: .
           format: cyclonedx-json
@@ -133,14 +133,14 @@ jobs:
       # ============================================================
 
       - name: C1) Upload the SPDX generator record
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sbom.spdx.generator.json
           path: ${{ runner.temp }}/sbom.spdx.generator.json
           if-no-files-found: warn
 
       - name: C2) Upload the CycloneDX generator record
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sbom.cdx.generator.json
           path: ${{ runner.temp }}/sbom.cdx.generator.json
