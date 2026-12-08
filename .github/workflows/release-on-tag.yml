@@ -1,7 +1,7 @@
 # ============================================================
 # .github/workflows/release-on-tag.yml (ALL-REPOS)
 # ============================================================
-# Updated: 2026-11-19
+# Updated: 2026-12-08
 #
 # WHAT: Publish a GitHub Release for version tags vX.Y.0.
 #
