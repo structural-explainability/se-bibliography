@@ -1,7 +1,7 @@
 # ============================================================
 # .github/workflows/deploy-zensical.yml (ALL-PY-REPOS)
 # ============================================================
-# Updated: 2026-10-24
+# Updated: 2026-12-08
 #
 # WHAT: A GitHub Actions workflow that automatically publishes project documentation.
 #       GitHub Actions is GitHub's built-in project automation service.
@@ -144,7 +144,12 @@ jobs:
         # WHY: Packages the built static site for the deploy-pages action.
         # OBS: path must match the output directory verified in D2.
 
-      - name: D4) Deploy to GitHub Pages
+      - name: D4) Allow artifact availability to propagate
+        run: sleep 10
+        # WHY: Mitigate intermittent GitHub artifact retrieval failures
+        #      immediately after successful artifact uploads.
+
+      - name: D5) Deploy to GitHub Pages
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         # WHY: Publishes the uploaded artifact to GitHub Pages.
         # OBS: Requires pages: write and id-token: write permissions (set above).
