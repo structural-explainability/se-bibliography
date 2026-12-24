@@ -1,10 +1,17 @@
 # se-bibliography
 
+<!--
+REQ: This README is shown on PyPI; use full URLs, never relative links.
+REQ: Python and license badges read from PyPI (shields.io pypi/pyversions, pypi/l).
+REQ: Badge only workflows with their own triggers; a workflow that runs
+     only through workflow_call shows "no status".
+-->
+
 [![PyPI](https://img.shields.io/pypi/v/se-bibliography?logo=pypi&label=pypi)](https://pypi.org/project/se-bibliography/)
 [![Docs Site](https://img.shields.io/badge/docs-site-blue?logo=github)](https://structural-explainability.github.io/se-bibliography/)
 [![Python](https://img.shields.io/python/required-version-toml?tomlFilePath=https://raw.githubusercontent.com/structural-explainability/se-bibliography/main/pyproject.toml&logo=python)](https://github.com/structural-explainability/se-bibliography/blob/main/pyproject.toml)
 ![uv](https://img.shields.io/badge/uv-managed-DE5FE9)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License](https://img.shields.io/pypi/l/se-bibliography?color=blue)](https://github.com/structural-explainability/se-bibliography/blob/main/LICENSE)
 
 [![CI](https://github.com/structural-explainability/se-bibliography/actions/workflows/ci-python-zensical.yml/badge.svg?branch=main)](https://github.com/structural-explainability/se-bibliography/actions/workflows/ci-python-zensical.yml)
 [![Docs](https://github.com/structural-explainability/se-bibliography/actions/workflows/deploy-zensical.yml/badge.svg?branch=main)](https://github.com/structural-explainability/se-bibliography/actions/workflows/deploy-zensical.yml)
@@ -125,7 +132,9 @@ uvx se-bibliography
 ```
 
 Without `--input`, the first match in the packaged
-[defaults.toml](src/se_bibliography/defaults.toml) is used:
+[defaults.toml][defaults-toml] is used:
+
+[defaults-toml]: https://github.com/structural-explainability/se-bibliography/blob/main/src/se_bibliography/defaults.toml
 
 1. `bibliography/references-curated.bib`
 2. the only `.bib` file in `bibliography/`
